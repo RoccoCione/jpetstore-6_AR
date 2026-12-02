@@ -1,0 +1,9 @@
+metrica,versione,n_corse,mean,std,min,max
+durata_s,baseline,5,122.962,0.18,122.84,123.24
+energia_package_J,baseline,5,1116.74,106.131,1005.41,1284.53
+energia_core_PP0_J,baseline,5,960.554,94.012,858.27,1105.99
+potenza_media_W,baseline,5,9.082,0.854,8.171,10.423
+uso_cpu_medio_pct,baseline,5,12.776,1.364,12.01,15.21
+energia_package_regime_J,baseline,5,645.478,40.394,586.84,696.58
+potenza_regime_W,baseline,5,8.093,0.507,7.357,8.733
+uso_cpu_regime_pct,baseline,5,12.696,0.94,12.08,14.36

@@ -1,0 +1,6 @@
+versione,run,campioni,durata_s,energia_package_J,energia_core_PP0_J,potenza_media_W,uso_cpu_medio_pct,regime_da_s,regime_a_s,durata_regime_s,energia_package_regime_J,potenza_regime_W,uso_cpu_regime_pct
+baseline,baseline-run1,617,123.24,1284.53,1105.99,10.423,15.21,40.0,120.0,79.76,632.07,7.924,14.36
+baseline,baseline-run2,616,123.05,1005.41,858.27,8.171,12.28,40.0,120.0,79.77,586.84,7.357,12.24
+baseline,baseline-run3,615,122.84,1145.81,991.73,9.328,12.18,40.0,120.0,79.76,662.19,8.303,12.08
+baseline,baseline-run4,615,122.84,1075.43,924.95,8.755,12.01,40.0,120.0,79.76,696.58,8.733,12.45
+baseline,baseline-run5,615,122.84,1072.52,921.83,8.731,12.2,40.0,120.0,79.76,649.71,8.146,12.35
