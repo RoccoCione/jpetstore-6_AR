@@ -1,0 +1,22 @@
+﻿
+System Metadata
+-------------------------
+CPU Model:      11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz
+CPU Cores:      6 fisici / 12 logici
+Total Memory:   15.6 GB
+OS:             Microsoft Windows 11 Home 10.0.26300
+Java Version:   openjdk version "21.0.13.1" 2026-11-17 LTS
+JAVA_HOME:      C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\
+Power plan:     GUID combinazione risparmio energia: 48684d4a-8524-4093-8a63-ea7132b79c1c  (Consigliati da HP)
+
+JMH Benchmark Metadata
+-------------------------
+Benchmark class: OrderBenchmark
+JMH args extra:  
+Git branch:      baseline
+Git commit:      344ef63
+Output folder:   C:\Users\Cicci\OneDrive\Desktop\Progetto Susteinable\jpetstore-6_AR\sse-reports\baseline\jmh\OrderBenchmark
+Start time:      2026-12-01 13:21:24
+End time:        2026-12-01 13:23:00
+Results file:    C:\Users\Cicci\OneDrive\Desktop\Progetto Susteinable\jpetstore-6_AR\sse-reports\baseline\jmh\OrderBenchmark\results.json
+Log file:        C:\Users\Cicci\OneDrive\Desktop\Progetto Susteinable\jpetstore-6_AR\sse-reports\baseline\jmh\OrderBenchmark\jmh.log

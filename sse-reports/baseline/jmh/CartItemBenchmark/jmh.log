@@ -1,0 +1,20 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.mybatis.jpetstore.benchmark.CartItemBenchmark.incrementQuantity
+
+# Run progress: 0,00% complete, ETA 00:01:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 17,533 ns/op
+# Warmup Iteration   2: 9,186 ns/op
+# Warmup Iteration   3: 7,148 ns/op
+# Warmup Iteration   4: 7,516 ns/op
+# Warmup Iteration   5: 7,369 ns/op
+Iteration   1: 
