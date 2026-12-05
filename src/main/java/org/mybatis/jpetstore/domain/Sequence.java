@@ -44,7 +44,7 @@ public class Sequence implements Serializable {
    * @param nextId
    *          the next id
    */
-  public Sequence(String name, int nextId) {
+  public Sequence(final String name, final int nextId) {
     this.name = name;
     this.nextId = nextId;
   }
@@ -64,7 +64,7 @@ public class Sequence implements Serializable {
    * @param name
    *          the name
    */
-  public void setName(String name) {
+  public void setName(final String name) {
     this.name = name;
   }
 
@@ -83,7 +83,7 @@ public class Sequence implements Serializable {
    * @param nextId
    *          the next id
    */
-  public void setNextId(int nextId) {
+  public void setNextId(final int nextId) {
     this.nextId = nextId;
   }
 

@@ -24,7 +24,6 @@ import javax.servlet.http.HttpSession;
 import org.mybatis.jpetstore.domain.Cart;
 import org.mybatis.jpetstore.domain.Order;
 import org.mybatis.jpetstore.service.OrderService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -54,12 +53,15 @@ public class OrderController {
   private static final String ERROR_VIEW = "common/Error";
 
   /** The card type list. */
-  private static final List<String> CARD_TYPE_LIST = Collections
+  private final List<String> cardTypeList = Collections
       .unmodifiableList(Arrays.asList("Visa", "MasterCard", "American Express"));
 
   /** The order service. */
-  @Autowired
-  private OrderService orderService;
+  private final OrderService orderService;
+
+  public OrderController(final OrderService orderService) {
+    this.orderService = orderService;
+  }
 
   /**
    * List orders.
@@ -72,15 +74,15 @@ public class OrderController {
    * @return the string
    */
   @GetMapping("/list")
-  public String listOrders(HttpSession session, Model model) {
-    AccountController.AccountSession accountSession = (AccountController.AccountSession) session
+  public String listOrders(final HttpSession session, final Model model) {
+    final AccountController.AccountSession accountSession = (AccountController.AccountSession) session
         .getAttribute("accountBean");
     if (accountSession == null || !accountSession.isAuthenticated()) {
       model.addAttribute("message",
           "You must sign on before attempting to check out. Please sign on and try checking out again.");
       return ERROR_VIEW;
     }
-    List<Order> orderList = orderService.getOrdersByUsername(accountSession.getAccount().getUsername());
+    final List<Order> orderList = orderService.getOrdersByUsername(accountSession.getAccount().getUsername());
     model.addAttribute("orderList", orderList);
     return LIST_ORDERS_VIEW;
   }
@@ -96,10 +98,10 @@ public class OrderController {
    * @return the string
    */
   @GetMapping("/new")
-  public String newOrderForm(HttpSession session, Model model) {
-    AccountController.AccountSession accountSession = (AccountController.AccountSession) session
+  public String newOrderForm(final HttpSession session, final Model model) {
+    final AccountController.AccountSession accountSession = (AccountController.AccountSession) session
         .getAttribute("accountBean");
-    Cart cart = (Cart) session.getAttribute("cart");
+    final Cart cart = (Cart) session.getAttribute("cart");
 
     if (accountSession == null || !accountSession.isAuthenticated()) {
       model.addAttribute("message",
@@ -107,11 +109,11 @@ public class OrderController {
       return "redirect:/account";
     }
     if (cart != null) {
-      Order order = new Order();
+      final Order order = new Order();
       order.initOrder(accountSession.getAccount(), cart);
       session.setAttribute("order", order);
       model.addAttribute("order", order);
-      model.addAttribute("creditCardTypes", CARD_TYPE_LIST);
+      model.addAttribute("creditCardTypes", cardTypeList);
       return NEW_ORDER_VIEW;
     }
     model.addAttribute("message", "An order could not be created because a cart could not be found.");
@@ -139,7 +141,7 @@ public class OrderController {
       @RequestParam(value = "shippingAddressRequired", defaultValue = "false") boolean shippingAddressRequired,
       @RequestParam(value = "confirmed", defaultValue = "false") boolean confirmed, HttpSession session, Model model) {
 
-    Order sessionOrder = (Order) session.getAttribute("order");
+    final Order sessionOrder = (Order) session.getAttribute("order");
 
     // When confirming, use the session order directly - the confirm form only
     // submits confirmed=true with no other fields, so @ModelAttribute Order is empty
@@ -219,13 +221,13 @@ public class OrderController {
    * @return the string
    */
   @GetMapping("/view")
-  public String viewOrder(@RequestParam("orderId") int orderId, HttpSession session, Model model) {
-    AccountController.AccountSession accountSession = (AccountController.AccountSession) session
+  public String viewOrder(@RequestParam("orderId") final int orderId, final HttpSession session, final Model model) {
+    final AccountController.AccountSession accountSession = (AccountController.AccountSession) session
         .getAttribute("accountBean");
     if (accountSession == null || !accountSession.isAuthenticated()) {
       return "redirect:/account";
     }
-    Order order = orderService.getOrder(orderId);
+    final Order order = orderService.getOrder(orderId);
     if (accountSession.getAccount().getUsername().equals(order.getUsername())) {
       model.addAttribute("order", order);
       return VIEW_ORDER_VIEW;

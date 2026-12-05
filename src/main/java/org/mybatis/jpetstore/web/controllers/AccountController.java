@@ -25,7 +25,6 @@ import org.mybatis.jpetstore.domain.Account;
 import org.mybatis.jpetstore.domain.Product;
 import org.mybatis.jpetstore.service.AccountService;
 import org.mybatis.jpetstore.service.CatalogService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -49,17 +48,20 @@ public class AccountController {
   private static final String EDIT_ACCOUNT_VIEW = "account/EditAccountForm";
 
   /** The language list. */
-  private static final List<String> LANGUAGE_LIST = Collections.unmodifiableList(Arrays.asList("english", "japanese"));
+  private final List<String> languageList = Collections.unmodifiableList(Arrays.asList("english", "japanese"));
   /** The category list. */
-  private static final List<String> CATEGORY_LIST = Collections
+  private final List<String> categoryList = Collections
       .unmodifiableList(Arrays.asList("FISH", "DOGS", "REPTILES", "CATS", "BIRDS"));
 
   /** The account service. */
-  @Autowired
-  private AccountService accountService;
+  private final AccountService accountService;
   /** The catalog service. */
-  @Autowired
-  private CatalogService catalogService;
+  private final CatalogService catalogService;
+
+  public AccountController(final AccountService accountService, final CatalogService catalogService) {
+    this.accountService = accountService;
+    this.catalogService = catalogService;
+  }
 
   /**
    * Signon form.
@@ -86,15 +88,15 @@ public class AccountController {
    * @return the string
    */
   @PostMapping("/signon")
-  public String signon(@RequestParam("username") String username, @RequestParam("password") String password,
-      HttpSession session, Model model) {
-    Account account = accountService.getAccount(username, password);
+  public String signon(@RequestParam("username") final String username, @RequestParam("password") final String password,
+      final HttpSession session, final Model model) {
+    final Account account = accountService.getAccount(username, password);
     if (account == null) {
       model.addAttribute("message", "Invalid username or password.  Signon failed.");
       return SIGNON_VIEW;
     }
     account.setPassword(null);
-    List<Product> myList = catalogService.getProductListByCategory(account.getFavouriteCategoryId());
+    final List<Product> myList = catalogService.getProductListByCategory(account.getFavouriteCategoryId());
     session.setAttribute("accountBean", new AccountSession(account, myList, true));
     return "redirect:/catalog";
   }
@@ -108,7 +110,7 @@ public class AccountController {
    * @return the string
    */
   @GetMapping("/signoff")
-  public String signoff(HttpSession session) {
+  public String signoff(final HttpSession session) {
     session.invalidate();
     return "redirect:/catalog";
   }
@@ -122,9 +124,9 @@ public class AccountController {
    * @return the string
    */
   @GetMapping("/new")
-  public String newAccountForm(Model model) {
-    model.addAttribute("languages", LANGUAGE_LIST);
-    model.addAttribute("categories", CATEGORY_LIST);
+  public String newAccountForm(final Model model) {
+    model.addAttribute("languages", languageList);
+    model.addAttribute("categories", categoryList);
     model.addAttribute("account", new Account());
     return NEW_ACCOUNT_VIEW;
   }
@@ -138,7 +140,7 @@ public class AccountController {
    * @return the string
    */
   @PostMapping("/new")
-  public String newAccount(@ModelAttribute Account account) {
+  public String newAccount(@ModelAttribute final Account account) {
     accountService.insertAccount(account);
     return "redirect:/catalog";
   }
@@ -154,13 +156,13 @@ public class AccountController {
    * @return the string
    */
   @GetMapping("/edit")
-  public String editAccountForm(HttpSession session, Model model) {
-    AccountSession accountSession = (AccountSession) session.getAttribute("accountBean");
+  public String editAccountForm(final HttpSession session, final Model model) {
+    final AccountSession accountSession = (AccountSession) session.getAttribute("accountBean");
     if (accountSession != null) {
       model.addAttribute("account", accountSession.getAccount());
     }
-    model.addAttribute("languages", LANGUAGE_LIST);
-    model.addAttribute("categories", CATEGORY_LIST);
+    model.addAttribute("languages", languageList);
+    model.addAttribute("categories", categoryList);
     return EDIT_ACCOUNT_VIEW;
   }
 
@@ -175,10 +177,10 @@ public class AccountController {
    * @return the string
    */
   @PostMapping("/edit")
-  public String editAccount(@ModelAttribute Account account, HttpSession session) {
+  public String editAccount(@ModelAttribute final Account account, final HttpSession session) {
     accountService.updateAccount(account);
-    Account updatedAccount = accountService.getAccount(account.getUsername());
-    List<Product> myList = catalogService.getProductListByCategory(updatedAccount.getFavouriteCategoryId());
+    final Account updatedAccount = accountService.getAccount(account.getUsername());
+    final List<Product> myList = catalogService.getProductListByCategory(updatedAccount.getFavouriteCategoryId());
     session.setAttribute("accountBean", new AccountSession(updatedAccount, myList, true));
     return "redirect:/account/edit";
   }
@@ -206,7 +208,7 @@ public class AccountController {
      * @param authenticated
      *          the authenticated
      */
-    public AccountSession(Account account, List<Product> myList, boolean authenticated) {
+    public AccountSession(final Account account, final List<Product> myList, final boolean authenticated) {
       this.account = account;
       this.myList = myList;
       this.authenticated = authenticated;

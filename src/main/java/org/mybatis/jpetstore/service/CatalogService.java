@@ -49,7 +49,8 @@ public class CatalogService {
    * @param productMapper
    *          the product mapper
    */
-  public CatalogService(CategoryMapper categoryMapper, ItemMapper itemMapper, ProductMapper productMapper) {
+  public CatalogService(final CategoryMapper categoryMapper, final ItemMapper itemMapper,
+      final ProductMapper productMapper) {
     this.categoryMapper = categoryMapper;
     this.itemMapper = itemMapper;
     this.productMapper = productMapper;
@@ -72,7 +73,7 @@ public class CatalogService {
    *
    * @return the category
    */
-  public Category getCategory(String categoryId) {
+  public Category getCategory(final String categoryId) {
     return categoryMapper.getCategory(categoryId);
   }
 
@@ -84,7 +85,7 @@ public class CatalogService {
    *
    * @return the product
    */
-  public Product getProduct(String productId) {
+  public Product getProduct(final String productId) {
     return productMapper.getProduct(productId);
   }
 
@@ -96,7 +97,7 @@ public class CatalogService {
    *
    * @return the list
    */
-  public List<Product> getProductListByCategory(String categoryId) {
+  public List<Product> getProductListByCategory(final String categoryId) {
     return productMapper.getProductListByCategory(categoryId);
   }
 
@@ -108,8 +109,8 @@ public class CatalogService {
    *
    * @return the list
    */
-  public List<Product> searchProductList(String keywords) {
-    List<Product> products = new ArrayList<>();
+  public List<Product> searchProductList(final String keywords) {
+    final List<Product> products = new ArrayList<>();
     for (String keyword : keywords.split("\\s+")) {
       products.addAll(productMapper.searchProductList("%" + keyword.toLowerCase() + "%"));
     }
@@ -124,7 +125,7 @@ public class CatalogService {
    *
    * @return the list
    */
-  public List<Item> getItemListByProduct(String productId) {
+  public List<Item> getItemListByProduct(final String productId) {
     return itemMapper.getItemListByProduct(productId);
   }
 
@@ -136,7 +137,7 @@ public class CatalogService {
    *
    * @return the item
    */
-  public Item getItem(String itemId) {
+  public Item getItem(final String itemId) {
     return itemMapper.getItem(itemId);
   }
 
@@ -148,7 +149,7 @@ public class CatalogService {
    *
    * @return true, if successful
    */
-  public boolean isItemInStock(String itemId) {
+  public boolean isItemInStock(final String itemId) {
     return itemMapper.getInventoryQuantity(itemId) > 0;
   }
 }

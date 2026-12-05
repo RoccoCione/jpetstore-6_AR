@@ -47,7 +47,7 @@ public class Category implements Serializable {
    * @param categoryId
    *          the category id
    */
-  public void setCategoryId(String categoryId) {
+  public void setCategoryId(final String categoryId) {
     this.categoryId = categoryId.trim();
   }
 
@@ -66,7 +66,7 @@ public class Category implements Serializable {
    * @param name
    *          the name
    */
-  public void setName(String name) {
+  public void setName(final String name) {
     this.name = name;
   }
 
@@ -85,7 +85,7 @@ public class Category implements Serializable {
    * @param description
    *          the description
    */
-  public void setDescription(String description) {
+  public void setDescription(final String description) {
     this.description = description;
   }
 

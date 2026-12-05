@@ -81,7 +81,7 @@ public class Cart implements Serializable {
    *
    * @return true, if successful
    */
-  public boolean containsItemId(String itemId) {
+  public boolean containsItemId(final String itemId) {
     return itemMap.containsKey(itemId);
   }
 
@@ -93,7 +93,7 @@ public class Cart implements Serializable {
    * @param isInStock
    *          the is in stock
    */
-  public void addItem(Item item, boolean isInStock) {
+  public void addItem(final Item item, final boolean isInStock) {
     CartItem cartItem = itemMap.get(item.getItemId());
     if (cartItem == null) {
       cartItem = new CartItem();
@@ -114,8 +114,8 @@ public class Cart implements Serializable {
    *
    * @return the item
    */
-  public Item removeItemById(String itemId) {
-    CartItem cartItem = itemMap.remove(itemId);
+  public Item removeItemById(final String itemId) {
+    final CartItem cartItem = itemMap.remove(itemId);
     if (cartItem == null) {
       return null;
     } else {
@@ -130,8 +130,8 @@ public class Cart implements Serializable {
    * @param itemId
    *          the item id
    */
-  public void incrementQuantityByItemId(String itemId) {
-    CartItem cartItem = itemMap.get(itemId);
+  public void incrementQuantityByItemId(final String itemId) {
+    final CartItem cartItem = itemMap.get(itemId);
     cartItem.incrementQuantity();
   }
 
@@ -143,8 +143,8 @@ public class Cart implements Serializable {
    * @param quantity
    *          the quantity
    */
-  public void setQuantityByItemId(String itemId, int quantity) {
-    CartItem cartItem = itemMap.get(itemId);
+  public void setQuantityByItemId(final String itemId, final int quantity) {
+    final CartItem cartItem = itemMap.get(itemId);
     cartItem.setQuantity(quantity);
   }
 
@@ -154,9 +154,11 @@ public class Cart implements Serializable {
    * @return the sub total
    */
   public BigDecimal getSubTotal() {
-    return itemList.stream()
-        .map(cartItem -> cartItem.getItem().getListPrice().multiply(new BigDecimal(cartItem.getQuantity())))
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
+    BigDecimal subTotal = BigDecimal.ZERO;
+    for (final CartItem cartItem : itemList) {
+      subTotal = subTotal.add(cartItem.getTotal());
+    }
+    return subTotal;
   }
 
 }

@@ -26,7 +26,7 @@ import javax.servlet.annotation.WebListener;
 public class StaxFactoryInitializationListener implements ServletContextListener {
 
   @Override
-  public void contextInitialized(ServletContextEvent sce) {
+  public void contextInitialized(final ServletContextEvent sce) {
     // Force Java 17 / Payara to explicitly use the JDK's built-in StAX factory
     // instead of searching via the broken OSGi/HK2 service loader context.
     System.setProperty("javax.xml.stream.XMLInputFactory", "com.sun.xml.internal.stream.XMLInputFactoryImpl");
@@ -35,7 +35,7 @@ public class StaxFactoryInitializationListener implements ServletContextListener
   }
 
   @Override
-  public void contextDestroyed(ServletContextEvent sce) {
+  public void contextDestroyed(final ServletContextEvent sce) {
     // Cleanup if necessary
   }
 }

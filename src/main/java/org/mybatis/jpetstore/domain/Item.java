@@ -66,7 +66,7 @@ public class Item implements Serializable {
    * @param itemId
    *          the item id
    */
-  public void setItemId(String itemId) {
+  public void setItemId(final String itemId) {
     this.itemId = itemId.trim();
   }
 
@@ -85,7 +85,7 @@ public class Item implements Serializable {
    * @param quantity
    *          the quantity
    */
-  public void setQuantity(int quantity) {
+  public void setQuantity(final int quantity) {
     this.quantity = quantity;
   }
 
@@ -104,7 +104,7 @@ public class Item implements Serializable {
    * @param product
    *          the product
    */
-  public void setProduct(Product product) {
+  public void setProduct(final Product product) {
     this.product = product;
   }
 
@@ -123,7 +123,7 @@ public class Item implements Serializable {
    * @param supplierId
    *          the supplier id
    */
-  public void setSupplierId(int supplierId) {
+  public void setSupplierId(final int supplierId) {
     this.supplierId = supplierId;
   }
 
@@ -142,7 +142,7 @@ public class Item implements Serializable {
    * @param listPrice
    *          the list price
    */
-  public void setListPrice(BigDecimal listPrice) {
+  public void setListPrice(final BigDecimal listPrice) {
     this.listPrice = listPrice;
   }
 
@@ -161,7 +161,7 @@ public class Item implements Serializable {
    * @param unitCost
    *          the unit cost
    */
-  public void setUnitCost(BigDecimal unitCost) {
+  public void setUnitCost(final BigDecimal unitCost) {
     this.unitCost = unitCost;
   }
 
@@ -180,7 +180,7 @@ public class Item implements Serializable {
    * @param status
    *          the status
    */
-  public void setStatus(String status) {
+  public void setStatus(final String status) {
     this.status = status;
   }
 
@@ -199,7 +199,7 @@ public class Item implements Serializable {
    * @param attribute1
    *          the attribute1
    */
-  public void setAttribute1(String attribute1) {
+  public void setAttribute1(final String attribute1) {
     this.attribute1 = attribute1;
   }
 
@@ -218,7 +218,7 @@ public class Item implements Serializable {
    * @param attribute2
    *          the attribute2
    */
-  public void setAttribute2(String attribute2) {
+  public void setAttribute2(final String attribute2) {
     this.attribute2 = attribute2;
   }
 
@@ -237,7 +237,7 @@ public class Item implements Serializable {
    * @param attribute3
    *          the attribute3
    */
-  public void setAttribute3(String attribute3) {
+  public void setAttribute3(final String attribute3) {
     this.attribute3 = attribute3;
   }
 
@@ -256,7 +256,7 @@ public class Item implements Serializable {
    * @param attribute4
    *          the attribute4
    */
-  public void setAttribute4(String attribute4) {
+  public void setAttribute4(final String attribute4) {
     this.attribute4 = attribute4;
   }
 
@@ -275,7 +275,7 @@ public class Item implements Serializable {
    * @param attribute5
    *          the attribute5
    */
-  public void setAttribute5(String attribute5) {
+  public void setAttribute5(final String attribute5) {
     this.attribute5 = attribute5;
   }
 

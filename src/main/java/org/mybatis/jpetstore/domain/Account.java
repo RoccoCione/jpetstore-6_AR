@@ -77,7 +77,7 @@ public class Account implements Serializable {
    * @param username
    *          the username
    */
-  public void setUsername(String username) {
+  public void setUsername(final String username) {
     this.username = username;
   }
 
@@ -96,7 +96,7 @@ public class Account implements Serializable {
    * @param password
    *          the password
    */
-  public void setPassword(String password) {
+  public void setPassword(final String password) {
     this.password = password;
   }
 
@@ -115,7 +115,7 @@ public class Account implements Serializable {
    * @param email
    *          the email
    */
-  public void setEmail(String email) {
+  public void setEmail(final String email) {
     this.email = email;
   }
 
@@ -134,7 +134,7 @@ public class Account implements Serializable {
    * @param firstName
    *          the first name
    */
-  public void setFirstName(String firstName) {
+  public void setFirstName(final String firstName) {
     this.firstName = firstName;
   }
 
@@ -153,7 +153,7 @@ public class Account implements Serializable {
    * @param lastName
    *          the last name
    */
-  public void setLastName(String lastName) {
+  public void setLastName(final String lastName) {
     this.lastName = lastName;
   }
 
@@ -172,7 +172,7 @@ public class Account implements Serializable {
    * @param status
    *          the status
    */
-  public void setStatus(String status) {
+  public void setStatus(final String status) {
     this.status = status;
   }
 
@@ -191,7 +191,7 @@ public class Account implements Serializable {
    * @param address1
    *          the address1
    */
-  public void setAddress1(String address1) {
+  public void setAddress1(final String address1) {
     this.address1 = address1;
   }
 
@@ -210,7 +210,7 @@ public class Account implements Serializable {
    * @param address2
    *          the address2
    */
-  public void setAddress2(String address2) {
+  public void setAddress2(final String address2) {
     this.address2 = address2;
   }
 
@@ -229,7 +229,7 @@ public class Account implements Serializable {
    * @param city
    *          the city
    */
-  public void setCity(String city) {
+  public void setCity(final String city) {
     this.city = city;
   }
 
@@ -248,7 +248,7 @@ public class Account implements Serializable {
    * @param state
    *          the state
    */
-  public void setState(String state) {
+  public void setState(final String state) {
     this.state = state;
   }
 
@@ -267,7 +267,7 @@ public class Account implements Serializable {
    * @param zip
    *          the zip
    */
-  public void setZip(String zip) {
+  public void setZip(final String zip) {
     this.zip = zip;
   }
 
@@ -286,7 +286,7 @@ public class Account implements Serializable {
    * @param country
    *          the country
    */
-  public void setCountry(String country) {
+  public void setCountry(final String country) {
     this.country = country;
   }
 
@@ -305,7 +305,7 @@ public class Account implements Serializable {
    * @param phone
    *          the phone
    */
-  public void setPhone(String phone) {
+  public void setPhone(final String phone) {
     this.phone = phone;
   }
 
@@ -324,7 +324,7 @@ public class Account implements Serializable {
    * @param favouriteCategoryId
    *          the favourite category id
    */
-  public void setFavouriteCategoryId(String favouriteCategoryId) {
+  public void setFavouriteCategoryId(final String favouriteCategoryId) {
     this.favouriteCategoryId = favouriteCategoryId;
   }
 
@@ -343,7 +343,7 @@ public class Account implements Serializable {
    * @param languagePreference
    *          the language preference
    */
-  public void setLanguagePreference(String languagePreference) {
+  public void setLanguagePreference(final String languagePreference) {
     this.languagePreference = languagePreference;
   }
 
@@ -362,7 +362,7 @@ public class Account implements Serializable {
    * @param listOption
    *          the list option
    */
-  public void setListOption(boolean listOption) {
+  public void setListOption(final boolean listOption) {
     this.listOption = listOption;
   }
 
@@ -381,7 +381,7 @@ public class Account implements Serializable {
    * @param bannerOption
    *          the banner option
    */
-  public void setBannerOption(boolean bannerOption) {
+  public void setBannerOption(final boolean bannerOption) {
     this.bannerOption = bannerOption;
   }
 
@@ -400,7 +400,7 @@ public class Account implements Serializable {
    * @param bannerName
    *          the banner name
    */
-  public void setBannerName(String bannerName) {
+  public void setBannerName(final String bannerName) {
     this.bannerName = bannerName;
   }
 

@@ -17,7 +17,6 @@ package org.mybatis.jpetstore.domain;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.Optional;
 
 /**
  * The Class LineItem.
@@ -56,7 +55,7 @@ public class LineItem implements Serializable {
    * @param cartItem
    *          the cart item
    */
-  public LineItem(int lineNumber, CartItem cartItem) {
+  public LineItem(final int lineNumber, final CartItem cartItem) {
     this.lineNumber = lineNumber;
     this.quantity = cartItem.getQuantity();
     this.itemId = cartItem.getItem().getItemId();
@@ -80,7 +79,7 @@ public class LineItem implements Serializable {
    * @param orderId
    *          the order id
    */
-  public void setOrderId(int orderId) {
+  public void setOrderId(final int orderId) {
     this.orderId = orderId;
   }
 
@@ -99,7 +98,7 @@ public class LineItem implements Serializable {
    * @param lineNumber
    *          the line number
    */
-  public void setLineNumber(int lineNumber) {
+  public void setLineNumber(final int lineNumber) {
     this.lineNumber = lineNumber;
   }
 
@@ -118,7 +117,7 @@ public class LineItem implements Serializable {
    * @param itemId
    *          the item id
    */
-  public void setItemId(String itemId) {
+  public void setItemId(final String itemId) {
     this.itemId = itemId;
   }
 
@@ -137,7 +136,7 @@ public class LineItem implements Serializable {
    * @param unitprice
    *          the unitprice
    */
-  public void setUnitPrice(BigDecimal unitprice) {
+  public void setUnitPrice(final BigDecimal unitprice) {
     this.unitPrice = unitprice;
   }
 
@@ -165,7 +164,7 @@ public class LineItem implements Serializable {
    * @param item
    *          the item
    */
-  public void setItem(Item item) {
+  public void setItem(final Item item) {
     this.item = item;
     calculateTotal();
   }
@@ -185,7 +184,7 @@ public class LineItem implements Serializable {
    * @param quantity
    *          the quantity
    */
-  public void setQuantity(int quantity) {
+  public void setQuantity(final int quantity) {
     this.quantity = quantity;
     calculateTotal();
   }
@@ -194,8 +193,8 @@ public class LineItem implements Serializable {
    * Calculate total.
    */
   private void calculateTotal() {
-    total = Optional.ofNullable(item).map(Item::getListPrice).map(v -> v.multiply(new BigDecimal(quantity)))
-        .orElse(null);
+    final BigDecimal listPrice = item == null ? null : item.getListPrice();
+    total = listPrice == null ? null : listPrice.multiply(new BigDecimal(quantity));
   }
 
 }

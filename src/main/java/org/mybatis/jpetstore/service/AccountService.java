@@ -15,8 +15,6 @@
  */
 package org.mybatis.jpetstore.service;
 
-import java.util.Optional;
-
 import org.mybatis.jpetstore.domain.Account;
 import org.mybatis.jpetstore.mapper.AccountMapper;
 import org.springframework.stereotype.Service;
@@ -37,7 +35,7 @@ public class AccountService {
    * @param accountMapper
    *          the account mapper
    */
-  public AccountService(AccountMapper accountMapper) {
+  public AccountService(final AccountMapper accountMapper) {
     this.accountMapper = accountMapper;
   }
 
@@ -49,7 +47,7 @@ public class AccountService {
    *
    * @return the account
    */
-  public Account getAccount(String username) {
+  public Account getAccount(final String username) {
     return accountMapper.getAccountByUsername(username);
   }
 
@@ -63,7 +61,7 @@ public class AccountService {
    *
    * @return the account
    */
-  public Account getAccount(String username, String password) {
+  public Account getAccount(final String username, final String password) {
     return accountMapper.getAccountByUsernameAndPassword(username, password);
   }
 
@@ -74,7 +72,7 @@ public class AccountService {
    *          the account
    */
   @Transactional
-  public void insertAccount(Account account) {
+  public void insertAccount(final Account account) {
     accountMapper.insertAccount(account);
     accountMapper.insertProfile(account);
     accountMapper.insertSignon(account);
@@ -87,12 +85,14 @@ public class AccountService {
    *          the account
    */
   @Transactional
-  public void updateAccount(Account account) {
+  public void updateAccount(final Account account) {
     accountMapper.updateAccount(account);
     accountMapper.updateProfile(account);
 
-    Optional.ofNullable(account.getPassword()).filter(password -> !password.isEmpty())
-        .ifPresent(password -> accountMapper.updateSignon(account));
+    final String password = account.getPassword();
+    if (password != null && !password.isEmpty()) {
+      accountMapper.updateSignon(account);
+    }
   }
 
 }

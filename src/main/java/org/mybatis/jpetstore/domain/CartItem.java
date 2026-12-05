@@ -17,7 +17,6 @@ package org.mybatis.jpetstore.domain;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.Optional;
 
 /**
  * The Class CartItem.
@@ -51,7 +50,7 @@ public class CartItem implements Serializable {
    * @param inStock
    *          the in stock
    */
-  public void setInStock(boolean inStock) {
+  public void setInStock(final boolean inStock) {
     this.inStock = inStock;
   }
 
@@ -79,7 +78,7 @@ public class CartItem implements Serializable {
    * @param item
    *          the item
    */
-  public void setItem(Item item) {
+  public void setItem(final Item item) {
     this.item = item;
     calculateTotal();
   }
@@ -108,7 +107,7 @@ public class CartItem implements Serializable {
    * Increment quantity.
    */
   public void incrementQuantity() {
-    quantity++;
+    ++quantity;
     calculateTotal();
   }
 
@@ -116,8 +115,8 @@ public class CartItem implements Serializable {
    * Calculate total.
    */
   private void calculateTotal() {
-    total = Optional.ofNullable(item).map(Item::getListPrice).map(v -> v.multiply(new BigDecimal(quantity)))
-        .orElse(null);
+    final BigDecimal listPrice = item == null ? null : item.getListPrice();
+    total = listPrice == null ? null : listPrice.multiply(new BigDecimal(quantity));
   }
 
 }

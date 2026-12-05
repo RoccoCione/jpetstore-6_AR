@@ -21,7 +21,6 @@ import org.mybatis.jpetstore.domain.Category;
 import org.mybatis.jpetstore.domain.Item;
 import org.mybatis.jpetstore.domain.Product;
 import org.mybatis.jpetstore.service.CatalogService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,8 +38,11 @@ public class CatalogController {
   private static final String ERROR_VIEW = "common/Error";
 
   /** The catalog service. */
-  @Autowired
-  private CatalogService catalogService;
+  private final CatalogService catalogService;
+
+  public CatalogController(final CatalogService catalogService) {
+    this.catalogService = catalogService;
+  }
 
   /**
    * View main.
@@ -63,10 +65,11 @@ public class CatalogController {
    * @return the string
    */
   @GetMapping("/viewCategory")
-  public String viewCategory(@RequestParam(value = "categoryId", required = false) String categoryId, Model model) {
+  public String viewCategory(@RequestParam(value = "categoryId", required = false) final String categoryId,
+      final Model model) {
     if (categoryId != null) {
-      List<Product> productList = catalogService.getProductListByCategory(categoryId);
-      Category category = catalogService.getCategory(categoryId);
+      final List<Product> productList = catalogService.getProductListByCategory(categoryId);
+      final Category category = catalogService.getCategory(categoryId);
       model.addAttribute("productList", productList);
       model.addAttribute("category", category);
     }
@@ -84,10 +87,11 @@ public class CatalogController {
    * @return the string
    */
   @GetMapping("/viewProduct")
-  public String viewProduct(@RequestParam(value = "productId", required = false) String productId, Model model) {
+  public String viewProduct(@RequestParam(value = "productId", required = false) final String productId,
+      final Model model) {
     if (productId != null) {
-      List<Item> itemList = catalogService.getItemListByProduct(productId);
-      Product product = catalogService.getProduct(productId);
+      final List<Item> itemList = catalogService.getItemListByProduct(productId);
+      final Product product = catalogService.getProduct(productId);
       model.addAttribute("itemList", itemList);
       model.addAttribute("product", product);
     }
@@ -105,9 +109,9 @@ public class CatalogController {
    * @return the string
    */
   @GetMapping("/viewItem")
-  public String viewItem(@RequestParam("itemId") String itemId, Model model) {
-    Item item = catalogService.getItem(itemId);
-    Product product = item.getProduct();
+  public String viewItem(@RequestParam("itemId") final String itemId, final Model model) {
+    final Item item = catalogService.getItem(itemId);
+    final Product product = item.getProduct();
     model.addAttribute("item", item);
     model.addAttribute("product", product);
     return "catalog/Item";
@@ -124,12 +128,13 @@ public class CatalogController {
    * @return the string
    */
   @GetMapping("/searchProducts")
-  public String searchProducts(@RequestParam(value = "keyword", required = false) String keyword, Model model) {
+  public String searchProducts(@RequestParam(value = "keyword", required = false) final String keyword,
+      final Model model) {
     if (keyword == null || keyword.isEmpty()) {
       model.addAttribute("message", "Please enter a keyword to search for, then press the search button.");
       return ERROR_VIEW;
     }
-    List<Product> productList = catalogService.searchProductList(keyword.toLowerCase());
+    final List<Product> productList = catalogService.searchProductList(keyword.toLowerCase());
     model.addAttribute("productList", productList);
     return "catalog/SearchProducts";
   }

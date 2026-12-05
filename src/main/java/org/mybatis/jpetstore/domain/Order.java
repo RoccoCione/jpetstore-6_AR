@@ -102,7 +102,7 @@ public class Order implements Serializable {
    * @param orderId
    *          the order id
    */
-  public void setOrderId(int orderId) {
+  public void setOrderId(final int orderId) {
     this.orderId = orderId;
   }
 
@@ -463,7 +463,7 @@ public class Order implements Serializable {
    * @param shipFoFirstName
    *          the ship fo first name
    */
-  public void setShipToFirstName(String shipFoFirstName) {
+  public void setShipToFirstName(final String shipFoFirstName) {
     this.shipToFirstName = shipFoFirstName;
   }
 
@@ -587,7 +587,7 @@ public class Order implements Serializable {
    * @param lineItems
    *          the line items
    */
-  public void setLineItems(List<LineItem> lineItems) {
+  public void setLineItems(final List<LineItem> lineItems) {
     this.lineItems = lineItems;
   }
 
@@ -608,7 +608,7 @@ public class Order implements Serializable {
    * @param cart
    *          the cart
    */
-  public void initOrder(Account account, Cart cart) {
+  public void initOrder(final Account account, final Cart cart) {
 
     username = account.getUsername();
     orderDate = LocalDateTime.now(ZoneId.systemDefault());
@@ -640,9 +640,9 @@ public class Order implements Serializable {
     locale = "CA";
     status = "P";
 
-    Iterator<CartItem> i = cart.getAllCartItems();
+    final Iterator<CartItem> i = cart.getAllCartItems();
     while (i.hasNext()) {
-      CartItem cartItem = i.next();
+      final CartItem cartItem = i.next();
       addLineItem(cartItem);
     }
 
@@ -654,8 +654,8 @@ public class Order implements Serializable {
    * @param cartItem
    *          the cart item
    */
-  public void addLineItem(CartItem cartItem) {
-    LineItem lineItem = new LineItem(lineItems.size() + 1, cartItem);
+  public void addLineItem(final CartItem cartItem) {
+    final LineItem lineItem = new LineItem(lineItems.size() + 1, cartItem);
     addLineItem(lineItem);
   }
 
@@ -665,7 +665,7 @@ public class Order implements Serializable {
    * @param lineItem
    *          the line item
    */
-  public void addLineItem(LineItem lineItem) {
+  public void addLineItem(final LineItem lineItem) {
     lineItems.add(lineItem);
   }
 

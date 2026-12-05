@@ -24,7 +24,6 @@ import org.mybatis.jpetstore.domain.Cart;
 import org.mybatis.jpetstore.domain.CartItem;
 import org.mybatis.jpetstore.domain.Item;
 import org.mybatis.jpetstore.service.CatalogService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,8 +42,11 @@ public class CartController {
   private static final String ERROR_VIEW = "common/Error";
 
   /** The catalog service. */
-  @Autowired
-  private CatalogService catalogService;
+  private final CatalogService catalogService;
+
+  public CartController(final CatalogService catalogService) {
+    this.catalogService = catalogService;
+  }
 
   /**
    * Get cart.
@@ -54,7 +56,7 @@ public class CartController {
    *
    * @return the cart
    */
-  private Cart getCart(HttpSession session) {
+  private Cart getCart(final HttpSession session) {
     Cart cart = (Cart) session.getAttribute("cart");
     if (cart == null) {
       cart = new Cart();
@@ -74,7 +76,7 @@ public class CartController {
    * @return the string
    */
   @GetMapping({ "", "/" })
-  public String viewCart(HttpSession session, Model model) {
+  public String viewCart(final HttpSession session, final Model model) {
     model.addAttribute("cart", getCart(session));
     return "cart/Cart";
   }
@@ -92,18 +94,18 @@ public class CartController {
    * @return the string
    */
   @GetMapping("/addItem")
-  public String addItemToCart(@RequestParam(value = "workingItemId", required = false) String workingItemId,
-      HttpSession session, Model model) {
+  public String addItemToCart(@RequestParam(value = "workingItemId", required = false) final String workingItemId,
+      final HttpSession session, final Model model) {
     if (workingItemId == null || workingItemId.trim().isEmpty()) {
       model.addAttribute("message", "Invalid item ID: cannot add item to cart.");
       return ERROR_VIEW;
     }
-    Cart cart = getCart(session);
+    final Cart cart = getCart(session);
     if (cart.containsItemId(workingItemId)) {
       cart.incrementQuantityByItemId(workingItemId);
     } else {
-      boolean isInStock = catalogService.isItemInStock(workingItemId);
-      Item item = catalogService.getItem(workingItemId);
+      final boolean isInStock = catalogService.isItemInStock(workingItemId);
+      final Item item = catalogService.getItem(workingItemId);
       cart.addItem(item, isInStock);
     }
     model.addAttribute("cart", cart);
@@ -123,14 +125,14 @@ public class CartController {
    * @return the string
    */
   @GetMapping("/removeItem")
-  public String removeItemFromCart(@RequestParam(value = "workingItemId", required = false) String workingItemId,
-      HttpSession session, Model model) {
+  public String removeItemFromCart(@RequestParam(value = "workingItemId", required = false) final String workingItemId,
+      final HttpSession session, final Model model) {
     if (workingItemId == null || workingItemId.trim().isEmpty()) {
       model.addAttribute("message", "Invalid item ID: cannot remove item from cart.");
       return ERROR_VIEW;
     }
-    Cart cart = getCart(session);
-    Item item = cart.removeItemById(workingItemId);
+    final Cart cart = getCart(session);
+    final Item item = cart.removeItemById(workingItemId);
     if (item == null) {
       model.addAttribute("message", "Attempted to remove null CartItem from Cart.");
       return ERROR_VIEW;
@@ -152,14 +154,14 @@ public class CartController {
    * @return the string
    */
   @PostMapping("/update")
-  public String updateCartQuantities(HttpServletRequest request, HttpSession session, Model model) {
-    Cart cart = getCart(session);
-    Iterator<CartItem> cartItems = cart.getAllCartItems();
+  public String updateCartQuantities(final HttpServletRequest request, final HttpSession session, final Model model) {
+    final Cart cart = getCart(session);
+    final Iterator<CartItem> cartItems = cart.getAllCartItems();
     while (cartItems.hasNext()) {
-      CartItem cartItem = cartItems.next();
-      String itemId = cartItem.getItem().getItemId();
+      final CartItem cartItem = cartItems.next();
+      final String itemId = cartItem.getItem().getItemId();
       try {
-        int quantity = Integer.parseInt(request.getParameter(itemId));
+        final int quantity = Integer.parseInt(request.getParameter(itemId));
         cart.setQuantityByItemId(itemId, quantity);
         if (quantity < 1) {
           cartItems.remove();
@@ -183,7 +185,7 @@ public class CartController {
    * @return the string
    */
   @GetMapping("/checkout")
-  public String checkOut(HttpSession session, Model model) {
+  public String checkOut(final HttpSession session, final Model model) {
     model.addAttribute("cart", getCart(session));
     return "cart/Checkout";
   }
