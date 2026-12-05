@@ -21,7 +21,9 @@
 
 <mapper namespace="org.mybatis.jpetstore.mapper.ItemMapper">
 
-  <cache />
+  <!-- Catalog data is never modified by the application through these objects: a read-only cache returns the
+       cached instances directly instead of deserializing a copy on every hit (default read-write cache). -->
+  <cache readOnly="true" />
 
   <select id="getItemListByProduct" resultType="Item">
     SELECT
