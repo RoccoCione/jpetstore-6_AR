@@ -18,6 +18,7 @@ package org.mybatis.jpetstore.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -100,14 +101,17 @@ class OrderServiceTest {
     // when
     when(orderMapper.getOrder(orderId)).thenReturn(order);
     when(lineItemMapper.getLineItemsByOrderId(orderId)).thenReturn(lineItems);
-    when(itemMapper.getItem(itemId)).thenReturn(new Item());
-    when(itemMapper.getInventoryQuantity(itemId)).thenReturn(5);
+    // getItem already returns the inventory quantity (QTY joined from INVENTORY)
+    Item itemWithStock = new Item();
+    itemWithStock.setQuantity(5);
+    when(itemMapper.getItem(itemId)).thenReturn(itemWithStock);
 
     // then
     Order expectedOrder = orderService.getOrder(orderId);
     assertThat(expectedOrder).isEqualTo(order);
     assertThat(expectedOrder.getLineItems()).hasSize(1);
     assertThat(expectedOrder.getLineItems().get(0).getItem().getQuantity()).isEqualTo(5);
+    verify(itemMapper, never()).getInventoryQuantity(itemId);
   }
 
   /**

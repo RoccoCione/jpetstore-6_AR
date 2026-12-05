@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.mybatis.jpetstore.domain.Item;
+import org.mybatis.jpetstore.domain.LineItem;
 import org.mybatis.jpetstore.domain.Order;
 import org.mybatis.jpetstore.domain.Sequence;
 import org.mybatis.jpetstore.mapper.ItemMapper;
@@ -56,8 +56,8 @@ public class OrderService {
    * @param lineItemMapper
    *          the line item mapper
    */
-  public OrderService(ItemMapper itemMapper, OrderMapper orderMapper, SequenceMapper sequenceMapper,
-      LineItemMapper lineItemMapper) {
+  public OrderService(final ItemMapper itemMapper, final OrderMapper orderMapper, final SequenceMapper sequenceMapper,
+      final LineItemMapper lineItemMapper) {
     this.itemMapper = itemMapper;
     this.orderMapper = orderMapper;
     this.sequenceMapper = sequenceMapper;
@@ -71,23 +71,21 @@ public class OrderService {
    *          the order
    */
   @Transactional
-  public void insertOrder(Order order) {
+  public void insertOrder(final Order order) {
     order.setOrderId(getNextId("ordernum"));
-    order.getLineItems().forEach(lineItem -> {
-      String itemId = lineItem.getItemId();
-      Integer increment = lineItem.getQuantity();
-      Map<String, Object> param = new HashMap<>(2);
-      param.put("itemId", itemId);
-      param.put("increment", increment);
+    for (final LineItem lineItem : order.getLineItems()) {
+      final Map<String, Object> param = new HashMap<>(2);
+      param.put("itemId", lineItem.getItemId());
+      param.put("increment", lineItem.getQuantity());
       itemMapper.updateInventoryQuantity(param);
-    });
+    }
 
     orderMapper.insertOrder(order);
     orderMapper.insertOrderStatus(order);
-    order.getLineItems().forEach(lineItem -> {
+    for (final LineItem lineItem : order.getLineItems()) {
       lineItem.setOrderId(order.getOrderId());
       lineItemMapper.insertLineItem(lineItem);
-    });
+    }
   }
 
   /**
@@ -99,15 +97,14 @@ public class OrderService {
    * @return the order
    */
   @Transactional
-  public Order getOrder(int orderId) {
-    Order order = orderMapper.getOrder(orderId);
+  public Order getOrder(final int orderId) {
+    final Order order = orderMapper.getOrder(orderId);
     order.setLineItems(lineItemMapper.getLineItemsByOrderId(orderId));
 
-    order.getLineItems().forEach(lineItem -> {
-      Item item = itemMapper.getItem(lineItem.getItemId());
-      item.setQuantity(itemMapper.getInventoryQuantity(lineItem.getItemId()));
-      lineItem.setItem(item);
-    });
+    // getItem already reads the inventory quantity (QTY) with a join, so no second query per line item is needed
+    for (final LineItem lineItem : order.getLineItems()) {
+      lineItem.setItem(itemMapper.getItem(lineItem.getItemId()));
+    }
 
     return order;
   }
@@ -120,7 +117,7 @@ public class OrderService {
    *
    * @return the orders by username
    */
-  public List<Order> getOrdersByUsername(String username) {
+  public List<Order> getOrdersByUsername(final String username) {
     return orderMapper.getOrdersByUsername(username);
   }
 
@@ -132,13 +129,13 @@ public class OrderService {
    *
    * @return the next id
    */
-  public int getNextId(String name) {
-    Sequence sequence = sequenceMapper.getSequence(new Sequence(name, -1));
+  public int getNextId(final String name) {
+    final Sequence sequence = sequenceMapper.getSequence(new Sequence(name, -1));
     if (sequence == null) {
       throw new IllegalArgumentException(
           "Error: A null sequence was returned from the database (could not get next " + name + " sequence).");
     }
-    Sequence parameterObject = new Sequence(name, sequence.getNextId() + 1);
+    final Sequence parameterObject = new Sequence(name, sequence.getNextId() + 1);
     sequenceMapper.updateSequence(parameterObject);
     return sequence.getNextId();
   }
