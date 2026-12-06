@@ -111,7 +111,7 @@ public class CatalogService {
    */
   public List<Product> searchProductList(final String keywords) {
     final List<Product> products = new ArrayList<>();
-    for (String keyword : keywords.split("\\s+")) {
+    for (final String keyword : keywords.split("\\s+")) {
       products.addAll(productMapper.searchProductList("%" + keyword.toLowerCase() + "%"));
     }
     return products;

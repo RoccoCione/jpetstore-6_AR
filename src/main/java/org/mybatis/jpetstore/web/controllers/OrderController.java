@@ -138,8 +138,9 @@ public class OrderController {
    */
   @PostMapping("/new")
   public String newOrder(@ModelAttribute Order order,
-      @RequestParam(value = "shippingAddressRequired", defaultValue = "false") boolean shippingAddressRequired,
-      @RequestParam(value = "confirmed", defaultValue = "false") boolean confirmed, HttpSession session, Model model) {
+      @RequestParam(value = "shippingAddressRequired", defaultValue = "false") final boolean shippingAddressRequired,
+      @RequestParam(value = "confirmed", defaultValue = "false") final boolean confirmed, final HttpSession session,
+      final Model model) {
 
     final Order sessionOrder = (Order) session.getAttribute("order");
 
