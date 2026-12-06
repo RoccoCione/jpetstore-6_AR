@@ -65,9 +65,9 @@ if ($JavaVersion -notmatch '"21\.') {
 # --- Compilazione e classpath (solo se necessario)
 if ($Rebuild -or -not (Test-Path $CpFile) -or -not (Test-Path $BenchList)) {
     Write-Host "Compilo i benchmark e genero il classpath (profilo jmh)..."
-    & "$ProjectRoot\mvnw.cmd" test-compile -P 'jmh,tomcat9'
+    & "$ProjectRoot\mvnw.cmd" test-compile -P 'jmh,tomcat9' '-Dlicense.skip=true'
     if ($LASTEXITCODE -ne 0) { throw "Compilazione Maven fallita (exit $LASTEXITCODE)." }
-    & "$ProjectRoot\mvnw.cmd" 'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath' '-Dmdep.outputFile=target\cp.txt' -P 'jmh,tomcat9'
+    & "$ProjectRoot\mvnw.cmd" 'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath' '-Dmdep.outputFile=target\cp.txt' -P 'jmh,tomcat9' '-Dlicense.skip=true'
     if ($LASTEXITCODE -ne 0) { throw "Generazione classpath fallita (exit $LASTEXITCODE)." }
 }
 if (-not (Test-Path $BenchList)) {
