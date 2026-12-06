@@ -321,6 +321,30 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>net.alchim31.maven</groupId>
+        <artifactId>yuicompressor-maven-plugin</artifactId>
+        <version>1.5.1</version>
+        <executions>
+          <execution>
+            <id>minify-css</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>compress</goal>
+            </goals>
+            <configuration>
+              <nosuffix>true</nosuffix>
+              <force>true</force>
+              <sourceDirectory>${project.basedir}/src/main/webapp</sourceDirectory>
+              <outputDirectory>${project.build.directory}/${project.build.finalName}</outputDirectory>
+              <includes>
+                <include>css/jpetstore.css</include>
+                <include>css/print.css</include>
+              </includes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
 
