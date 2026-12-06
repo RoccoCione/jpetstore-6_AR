@@ -15,6 +15,7 @@
        limitations under the License.
 
 --%>
+<%@ page session="false" %>
 <%@ include file="../common/IncludeTop.jsp"%>
 
 <div id="BackLink"><a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=${product.categoryId}">Return to ${product.categoryId}</a></div>

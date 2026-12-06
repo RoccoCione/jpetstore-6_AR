@@ -15,7 +15,7 @@
        limitations under the License.
 
 --%>
-<%@ page contentType="text/html;charset=UTF-8" language="java"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" session="false" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"%>
 
@@ -49,8 +49,9 @@
             <div id="MenuContent">
                 <a href="${pageContext.request.contextPath}/cart"><img align="middle" name="img_cart" src="${pageContext.request.contextPath}/images/cart.gif" /></a>
                 <img align="middle" src="${pageContext.request.contextPath}/images/separator.gif" />
+                <c:set var="currentSession" value="${pageContext.request.getSession(false)}" />
                 <c:choose>
-                    <c:when test="${sessionScope.accountBean == null || !sessionScope.accountBean.authenticated}">
+                    <c:when test="${currentSession == null || currentSession.getAttribute('accountBean') == null || !currentSession.getAttribute('accountBean').authenticated}">
                         <a href="${pageContext.request.contextPath}/account">Sign In</a>
                     </c:when>
                     <c:otherwise>
