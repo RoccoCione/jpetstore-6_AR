@@ -24,9 +24,9 @@
         <table>
             <tr>
                 <th align="center" colspan="2">
-                    <font size="4"><b>Order</b></font>
+                    <span class="OrderTitle">Order</span>
                     <br />
-                    <font size="3"><b>${order.formattedOrderDate}</b></font>
+                    ${order.formattedOrderDate}
                 </th>
             </tr>
 

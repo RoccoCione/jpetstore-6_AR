@@ -50,7 +50,7 @@
                         <td>${cartItem.item.attribute1} ${cartItem.item.attribute2} ${cartItem.item.attribute3} ${cartItem.item.attribute4}
                             ${cartItem.item.attribute5} ${cartItem.item.product.name}</td>
                         <td>${cartItem.inStock}</td>
-                        <td><input type="text" size="3" name="${cartItem.item.itemId}" value="${cartItem.quantity}" /></td>
+                        <td><label class="VisuallyHidden" for="qty-${cartItem.item.itemId}">Quantity of ${cartItem.item.itemId}</label><input id="qty-${cartItem.item.itemId}" type="text" size="3" name="${cartItem.item.itemId}" value="${cartItem.quantity}" /></td>
                         <td>$<fmt:formatNumber value="${cartItem.item.listPrice}" pattern="#,##0.00" /></td>
                         <td>$<fmt:formatNumber value="${cartItem.total}" pattern="#,##0.00" /></td>
                         <td><a class="Button" href="${pageContext.request.contextPath}/cart/removeItem?workingItemId=${cartItem.item.itemId}">Remove</a></td>

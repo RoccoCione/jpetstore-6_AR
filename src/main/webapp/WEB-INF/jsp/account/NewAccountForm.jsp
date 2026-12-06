@@ -24,16 +24,16 @@
 
         <table>
             <tr>
-                <td>User ID:</td>
-                <td><input type="text" name="username" /></td>
+                <th scope="row"><label for="username">User ID:</label></th>
+                <td><input id="username" type="text" name="username" /></td>
             </tr>
             <tr>
-                <td>New password:</td>
-                <td><input type="password" name="password" /></td>
+                <th scope="row"><label for="password">New password:</label></th>
+                <td><input id="password" type="password" name="password" /></td>
             </tr>
             <tr>
-                <td>Repeat password:</td>
-                <td><input type="password" name="repeatedPassword" /></td>
+                <th scope="row"><label for="repeatedPassword">Repeat password:</label></th>
+                <td><input id="repeatedPassword" type="password" name="repeatedPassword" /></td>
             </tr>
         </table>
 

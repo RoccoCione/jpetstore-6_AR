@@ -19,44 +19,44 @@
 
 <table>
     <tr>
-        <td>First name:</td>
-        <td><input type="text" name="firstName" value="${account.firstName}" /></td>
+        <th scope="row"><label for="firstName">First name:</label></th>
+        <td><input id="firstName" type="text" name="firstName" value="${account.firstName}" /></td>
     </tr>
     <tr>
-        <td>Last name:</td>
-        <td><input type="text" name="lastName" value="${account.lastName}" /></td>
+        <th scope="row"><label for="lastName">Last name:</label></th>
+        <td><input id="lastName" type="text" name="lastName" value="${account.lastName}" /></td>
     </tr>
     <tr>
-        <td>Email:</td>
-        <td><input type="text" size="40" name="email" value="${account.email}" /></td>
+        <th scope="row"><label for="email">Email:</label></th>
+        <td><input id="email" type="text" size="40" name="email" value="${account.email}" /></td>
     </tr>
     <tr>
-        <td>Phone:</td>
-        <td><input type="text" name="phone" value="${account.phone}" /></td>
+        <th scope="row"><label for="phone">Phone:</label></th>
+        <td><input id="phone" type="text" name="phone" value="${account.phone}" /></td>
     </tr>
     <tr>
-        <td>Address 1:</td>
-        <td><input type="text" size="40" name="address1" value="${account.address1}" /></td>
+        <th scope="row"><label for="address1">Address 1:</label></th>
+        <td><input id="address1" type="text" size="40" name="address1" value="${account.address1}" /></td>
     </tr>
     <tr>
-        <td>Address 2:</td>
-        <td><input type="text" size="40" name="address2" value="${account.address2}" /></td>
+        <th scope="row"><label for="address2">Address 2:</label></th>
+        <td><input id="address2" type="text" size="40" name="address2" value="${account.address2}" /></td>
     </tr>
     <tr>
-        <td>City:</td>
-        <td><input type="text" name="city" value="${account.city}" /></td>
+        <th scope="row"><label for="city">City:</label></th>
+        <td><input id="city" type="text" name="city" value="${account.city}" /></td>
     </tr>
     <tr>
-        <td>State:</td>
-        <td><input type="text" size="4" name="state" value="${account.state}" /></td>
+        <th scope="row"><label for="state">State:</label></th>
+        <td><input id="state" type="text" size="4" name="state" value="${account.state}" /></td>
     </tr>
     <tr>
-        <td>Zip:</td>
-        <td><input type="text" size="10" name="zip" value="${account.zip}" /></td>
+        <th scope="row"><label for="zip">Zip:</label></th>
+        <td><input id="zip" type="text" size="10" name="zip" value="${account.zip}" /></td>
     </tr>
     <tr>
-        <td>Country:</td>
-        <td><input type="text" size="15" name="country" value="${account.country}" /></td>
+        <th scope="row"><label for="country">Country:</label></th>
+        <td><input id="country" type="text" size="15" name="country" value="${account.country}" /></td>
     </tr>
 </table>
 
@@ -64,9 +64,9 @@
 
 <table>
     <tr>
-        <td>Language Preference:</td>
+        <th scope="row"><label for="languagePreference">Language Preference:</label></th>
         <td>
-            <select name="languagePreference">
+            <select id="languagePreference" name="languagePreference">
                 <c:forEach var="lang" items="${languages}">
                     <option value="${lang}" <c:if test="${account.languagePreference == lang}">selected</c:if>>${lang}</option>
                 </c:forEach>
@@ -74,9 +74,9 @@
         </td>
     </tr>
     <tr>
-        <td>Favourite Category:</td>
+        <th scope="row"><label for="favouriteCategoryId">Favourite Category:</label></th>
         <td>
-            <select name="favouriteCategoryId">
+            <select id="favouriteCategoryId" name="favouriteCategoryId">
                 <c:forEach var="cat" items="${categories}">
                     <option value="${cat}" <c:if test="${account.favouriteCategoryId == cat}">selected</c:if>>${cat}</option>
                 </c:forEach>
@@ -84,12 +84,12 @@
         </td>
     </tr>
     <tr>
-        <td>Enable MyList</td>
-        <td><input type="checkbox" name="listOption" value="true" <c:if test="${account.listOption}">checked</c:if> /></td>
+        <th scope="row"><label for="listOption">Enable MyList</label></th>
+        <td><input id="listOption" type="checkbox" name="listOption" value="true" <c:if test="${account.listOption}">checked</c:if> /></td>
     </tr>
     <tr>
-        <td>Enable MyBanner</td>
-        <td><input type="checkbox" name="bannerOption" value="true" <c:if test="${account.bannerOption}">checked</c:if> /></td>
+        <th scope="row"><label for="bannerOption">Enable MyBanner</label></th>
+        <td><input id="bannerOption" type="checkbox" name="bannerOption" value="true" <c:if test="${account.bannerOption}">checked</c:if> /></td>
     </tr>
 
 </table>

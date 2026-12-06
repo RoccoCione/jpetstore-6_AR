@@ -65,7 +65,8 @@
         <div id="Search">
             <div id="SearchContent">
                 <form method="get" action="${pageContext.request.contextPath}/catalog/searchProducts">
-                    <input type="text" name="keyword" size="14" />
+                    <label class="VisuallyHidden" for="keyword">Search products</label>
+                    <input id="keyword" type="text" name="keyword" size="14" />
                     <input type="submit" name="searchProducts" value="Search" />
                 </form>
             </div>

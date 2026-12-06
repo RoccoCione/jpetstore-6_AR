@@ -21,8 +21,8 @@
     <form method="post" action="${pageContext.request.contextPath}/account/signon">
 
         <p>Please enter your username and password.</p>
-        <p>Username:<input type="text" name="username" value="j2ee" /> <br />
-        Password:<input type="password" name="password" value="j2ee" /></p>
+        <p><label for="username">Username:</label><input id="username" type="text" name="username" value="j2ee" /> <br />
+        <label for="password">Password:</label><input id="password" type="password" name="password" value="j2ee" /></p>
         <input type="submit" name="signon" value="Login" />
 
     </form>

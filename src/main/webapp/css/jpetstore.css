@@ -318,3 +318,33 @@ body>#Banner {
   background-color:#ccc;
   text-align:left;
 }
+
+/* Form labels as row headers (Sonar Web:S5256, Web:InputWithoutLabelCheck): same look as the former <td> */
+th[scope="row"] {
+  font-weight: normal;
+  background-color: transparent;
+}
+
+/* Replace the deprecated <font> elements (Sonar Web:UnsupportedTagsInHtml5Check) */
+th.ItemTitle {
+  font-size: large;
+  background-color: transparent;
+}
+
+.OrderTitle {
+  font-size: large;
+}
+
+a.BlackLink, a.BlackLink:link, a.BlackLink:visited, a.BlackLink:hover {
+  color: #000;
+}
+
+/* Label read by screen readers but not shown (search box, cart quantities) */
+.VisuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
