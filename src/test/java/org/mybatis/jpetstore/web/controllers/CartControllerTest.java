@@ -17,6 +17,8 @@ package org.mybatis.jpetstore.web.controllers;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import javax.servlet.http.HttpServletRequest;
@@ -91,7 +93,8 @@ class CartControllerTest {
     Item item = new Item();
     item.setItemId("EST-1");
     item.setListPrice(new java.math.BigDecimal("10.00"));
-    when(catalogService.isItemInStock("EST-1")).thenReturn(true);
+    // getItem already returns the inventory quantity (QTY joined from INVENTORY)
+    item.setQuantity(5);
     when(catalogService.getItem("EST-1")).thenReturn(item);
 
     String view = cartController.addItemToCart("EST-1", session, model);
@@ -99,7 +102,49 @@ class CartControllerTest {
     assertThat(view).isEqualTo("cart/Cart");
     assertThat(cart.containsItemId("EST-1")).isTrue();
     assertThat(cart.getCartItemList().get(0).getQuantity()).isEqualTo(1);
+    assertThat(cart.getCartItemList().get(0).isInStock()).isTrue();
     assertThat(model.asMap().get("cart")).isSameAs(cart);
+    verify(catalogService, never()).isItemInStock("EST-1");
+  }
+
+  /**
+   * Add item without stock is added to cart as out of stock.
+   */
+  @Test
+  void addItemWithoutStockIsMarkedOutOfStock() {
+    HttpSession session = mock(HttpSession.class);
+    Model model = new ExtendedModelMap();
+
+    Cart cart = new Cart();
+    when(session.getAttribute("cart")).thenReturn(cart);
+
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setListPrice(new java.math.BigDecimal("10.00"));
+    item.setQuantity(0);
+    when(catalogService.getItem("EST-1")).thenReturn(item);
+
+    cartController.addItemToCart("EST-1", session, model);
+
+    assertThat(cart.getCartItemList().get(0).isInStock()).isFalse();
+  }
+
+  /**
+   * Add item with unknown id returns error.
+   */
+  @Test
+  void addItemWithUnknownIdReturnsError() {
+    HttpSession session = mock(HttpSession.class);
+    Model model = new ExtendedModelMap();
+
+    Cart cart = new Cart();
+    when(session.getAttribute("cart")).thenReturn(cart);
+    when(catalogService.getItem("NOT-THERE")).thenReturn(null);
+
+    String view = cartController.addItemToCart("NOT-THERE", session, model);
+
+    assertThat(view).isEqualTo("common/Error");
+    assertThat(cart.getNumberOfItems()).isZero();
   }
 
   /**

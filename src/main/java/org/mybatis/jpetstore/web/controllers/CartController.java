@@ -104,9 +104,13 @@ public class CartController {
     if (cart.containsItemId(workingItemId)) {
       cart.incrementQuantityByItemId(workingItemId);
     } else {
-      final boolean isInStock = catalogService.isItemInStock(workingItemId);
+      // getItem already reads the inventory quantity (QTY) with a join: no separate isItemInStock query is needed
       final Item item = catalogService.getItem(workingItemId);
-      cart.addItem(item, isInStock);
+      if (item == null) {
+        model.addAttribute("message", "Invalid item ID: cannot add item to cart.");
+        return ERROR_VIEW;
+      }
+      cart.addItem(item, item.getQuantity() > 0);
     }
     model.addAttribute("cart", cart);
     return "cart/Cart";
