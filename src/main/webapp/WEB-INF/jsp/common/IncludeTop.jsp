@@ -15,7 +15,7 @@
        limitations under the License.
 
 --%>
-<%@ page contentType="text/html;charset=UTF-8" language="java"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" session="false" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"%>
 
@@ -24,10 +24,12 @@
 <html lang="en">
 
 <head>
-    <link rel="StyleSheet" href="${pageContext.request.contextPath}/css/jpetstore.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/jpetstore.css" type="text/css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/print.css" type="text/css" media="print" />
     <meta name="generator" content="HTML Tidy for Linux/x86 (vers 1st November 2002), see www.w3.org" />
     <title>JPetStore Demo</title>
-    <meta content="text/html; charset=windows-1252" http-equiv="Content-Type" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta http-equiv="Cache-Control" content="max-age=0" />
     <meta http-equiv="Cache-Control" content="no-cache" />
     <meta http-equiv="expires" content="0" />
@@ -47,8 +49,9 @@
             <div id="MenuContent">
                 <a href="${pageContext.request.contextPath}/cart"><img align="middle" name="img_cart" src="${pageContext.request.contextPath}/images/cart.gif" /></a>
                 <img align="middle" src="${pageContext.request.contextPath}/images/separator.gif" />
+                <c:set var="currentSession" value="${pageContext.request.getSession(false)}" />
                 <c:choose>
-                    <c:when test="${sessionScope.accountBean == null || !sessionScope.accountBean.authenticated}">
+                    <c:when test="${currentSession == null || currentSession.getAttribute('accountBean') == null || !currentSession.getAttribute('accountBean').authenticated}">
                         <a href="${pageContext.request.contextPath}/account">Sign In</a>
                     </c:when>
                     <c:otherwise>

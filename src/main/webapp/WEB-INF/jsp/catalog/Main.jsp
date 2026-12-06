@@ -15,13 +15,14 @@
        limitations under the License.
 
 --%>
+<%@ page session="false" %>
 <%@ include file="../common/IncludeTop.jsp"%>
 
 <div id="Welcome">
     <div id="WelcomeContent">
-        <c:if test="${sessionScope.accountBean != null }">
-            <c:if test="${sessionScope.accountBean.authenticated}">
-                Welcome ${sessionScope.accountBean.account.firstName}!
+        <c:if test="${currentSession != null && currentSession.getAttribute('accountBean') != null}">
+            <c:if test="${currentSession.getAttribute('accountBean').authenticated}">
+                Welcome ${currentSession.getAttribute('accountBean').account.firstName}!
             </c:if>
         </c:if>
     </div>
