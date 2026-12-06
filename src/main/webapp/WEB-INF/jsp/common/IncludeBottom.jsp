@@ -15,7 +15,6 @@
        limitations under the License.
 
 --%>
-<%@ page session="false" %>
 </div>
 
 <div id="Footer">
