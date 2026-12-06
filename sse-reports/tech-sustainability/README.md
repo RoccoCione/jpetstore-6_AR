@@ -13,6 +13,25 @@ parametri e lo stesso JDK della baseline e salvate qui, in sottocartelle con gli
 | 3 | `Cart.getSubTotal` somma i totali gia' calcolati da `CartItem` (niente stream, niente moltiplicazione per riga) | `Cart.java` | JMH `CartBenchmark.subTotal`, `OrderBenchmark.initOrder` |
 | 4 | Creedengo GCI82 (`final` su parametri e variabili locali), GCI76 (liste costanti dei controller non piu' static), GCI67 (`++quantity`) | `src/main/java` | Creedengo/SonarQube |
 | 5 | Sonar S6813: constructor injection nei controller; `Optional` e lambda sostituiti da null check e cicli nei metodi chiamati a ogni richiesta | controller, `AccountService`, `CartItem`, `LineItem` | Creedengo/SonarQube |
+| 6 | Creedengo GCI82 rimasti dopo il punto 4 (4 parametri di `newOrder`, variabile del ciclo di `searchProductList`) | `OrderController.java`, `CatalogService.java` | Creedengo/SonarQube |
+| 7 | `CartController.addItemToCart`: tolta la chiamata `isItemInStock` (la disponibilita' si ricava da `item.getQuantity()`, letta da `getItem` con la join su INVENTORY); un itemId inesistente da' la pagina di errore invece di un'eccezione | `CartController.java` | JMeter (`/cart/addItem` e' nel load test), EnergiBridge |
+| 8 | Bug: un articolo portato a quantita' 0 restava nella mappa del carrello e, riaggiunto, incrementava un articolo non visibile | `CartController.java` | test (`CartControllerTest`) |
+| 9 | Sonar Web sulle JSP (56 issue dell'export Creedengo della baseline): label associate ai campi (43), `<th>` nelle tabelle dei form (7), `<font>` sostituiti da CSS (4), `lang` in `index.html`/`help.html` (2) | `src/main/webapp` | Creedengo/SonarQube |
+
+Atteso su Creedengo/SonarQube: le 189 issue della baseline (`sse-reports/baseline/creedengo/issues-baseline.csv`)
+dovrebbero scendere a 0. Da verificare con una nuova analisi, esportata in `creedengo/issues-tech-sustainability.csv`.
+
+## Quando rifare le misure
+Solo dopo aver unito su questo branch le modifiche dei colleghi (stesso `pom.xml`, Java 8, Tomcat 9, `javax`):
+il confronto before/after va fatto sul codice finale. Checklist:
+- JDK: **Temurin 21.0.13** (`C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`), lo stesso della baseline.
+  Controllare `java -version` nella shell: IntelliJ puo' impostare un altro JDK (es. OpenJDK 21.0.2).
+- Nei comandi Maven aggiungere `-Dlicense.skip=true`: altrimenti `license:format` aggiunge l'intestazione Apache
+  a script e `metadata.txt` (anche a quelli di `sse-reports/baseline`).
+- EnergiBridge: registrare e avviare il driver `rapl` da PowerShell amministratore (vedi `EnergieBridge/README.md`).
+- Creedengo: avviare Docker/SonarQube.
+- La baseline rimisurata con lo stesso protocollo va in `sse-reports/tech-sustainability/baseline-rerun/<strumento>/`;
+  le misure originali in `sse-reports/baseline` restano invariate.
 
 Nota su CartItem: una prima versione usava `BigDecimal.valueOf(quantity)`; con JMH risultava piu' lenta
 (`incrementQuantity` da ~6,6 a ~11 ns/op), quindi e' stato mantenuto `new BigDecimal(quantity)`. Su CartItem
