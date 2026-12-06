@@ -267,6 +267,62 @@ class CartControllerTest {
 
     assertThat(view).isEqualTo("cart/Cart");
     assertThat(cart.getCartItemList()).isEmpty();
+    assertThat(cart.containsItemId("EST-1")).isFalse();
+  }
+
+  /**
+   * An item removed by setting its quantity to zero can be added again and is shown in the cart.
+   */
+  @Test
+  void itemRemovedByZeroQuantityCanBeAddedAgain() {
+    HttpSession session = mock(HttpSession.class);
+    HttpServletRequest request = mock(HttpServletRequest.class);
+    Model model = new ExtendedModelMap();
+
+    Cart cart = new Cart();
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setListPrice(new java.math.BigDecimal("10.00"));
+    item.setQuantity(5);
+    cart.addItem(item, true);
+    when(session.getAttribute("cart")).thenReturn(cart);
+    when(request.getParameter("EST-1")).thenReturn("0");
+    when(catalogService.getItem("EST-1")).thenReturn(item);
+
+    cartController.updateCartQuantities(request, session, model);
+    cartController.addItemToCart("EST-1", session, model);
+
+    assertThat(cart.getCartItemList()).hasSize(1);
+    assertThat(cart.getCartItemList().get(0).getQuantity()).isEqualTo(1);
+  }
+
+  /**
+   * Update cart quantities removes several items in the same request.
+   */
+  @Test
+  void updateCartQuantitiesRemovesSeveralItems() {
+    HttpSession session = mock(HttpSession.class);
+    HttpServletRequest request = mock(HttpServletRequest.class);
+    Model model = new ExtendedModelMap();
+
+    Cart cart = new Cart();
+    for (String id : new String[] { "EST-1", "EST-2", "EST-3" }) {
+      Item item = new Item();
+      item.setItemId(id);
+      item.setListPrice(new java.math.BigDecimal("10.00"));
+      cart.addItem(item, true);
+    }
+    when(session.getAttribute("cart")).thenReturn(cart);
+    when(request.getParameter("EST-1")).thenReturn("0");
+    when(request.getParameter("EST-2")).thenReturn("0");
+    when(request.getParameter("EST-3")).thenReturn("4");
+
+    cartController.updateCartQuantities(request, session, model);
+
+    assertThat(cart.getNumberOfItems()).isEqualTo(1);
+    assertThat(cart.containsItemId("EST-1")).isFalse();
+    assertThat(cart.containsItemId("EST-2")).isFalse();
+    assertThat(cart.getCartItemList().get(0).getQuantity()).isEqualTo(4);
   }
 
   /**

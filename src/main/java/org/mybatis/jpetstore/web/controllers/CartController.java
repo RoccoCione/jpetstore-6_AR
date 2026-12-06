@@ -15,7 +15,7 @@
  */
 package org.mybatis.jpetstore.web.controllers;
 
-import java.util.Iterator;
+import java.util.List;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
@@ -160,15 +160,18 @@ public class CartController {
   @PostMapping("/update")
   public String updateCartQuantities(final HttpServletRequest request, final HttpSession session, final Model model) {
     final Cart cart = getCart(session);
-    final Iterator<CartItem> cartItems = cart.getAllCartItems();
-    while (cartItems.hasNext()) {
-      final CartItem cartItem = cartItems.next();
-      final String itemId = cartItem.getItem().getItemId();
+    final List<CartItem> cartItems = cart.getCartItemList();
+    // backwards, so that removing an item does not skip the next one
+    for (int i = cartItems.size() - 1; i >= 0; i--) {
+      final String itemId = cartItems.get(i).getItem().getItemId();
       try {
         final int quantity = Integer.parseInt(request.getParameter(itemId));
-        cart.setQuantityByItemId(itemId, quantity);
         if (quantity < 1) {
-          cartItems.remove();
+          // removes the item from both the list and the map of the cart (removing it only from the list left a
+          // hidden entry in the map: adding the same item again incremented an item no longer shown in the cart)
+          cart.removeItemById(itemId);
+        } else {
+          cart.setQuantityByItemId(itemId, quantity);
         }
       } catch (NumberFormatException e) {
         // ignore invalid numeric input on purpose
