@@ -318,3 +318,20 @@ body>#Banner {
   background-color:#ccc;
   text-align:left;
 }
+
+/* Separatori CSS al posto di separator.gif */
+#MenuContent a + a {
+  border-left: 1px solid #eaac00;
+  padding-left: 6px;
+  margin-left: 4px;
+}
+
+#QuickLinks a + a {
+  border-left: 1px solid #000000;
+  padding-left: 6px;
+  margin-left: 4px;
+}
+
+#QuickLinks a img {
+  vertical-align: middle;
+}

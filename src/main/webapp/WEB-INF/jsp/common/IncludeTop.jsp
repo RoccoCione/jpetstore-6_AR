@@ -48,7 +48,6 @@
         <div id="Menu">
             <div id="MenuContent">
                 <a href="${pageContext.request.contextPath}/cart"><img align="middle" name="img_cart" src="${pageContext.request.contextPath}/images/cart.gif" /></a>
-                <img align="middle" src="${pageContext.request.contextPath}/images/separator.gif" />
                 <c:set var="currentSession" value="${pageContext.request.getSession(false)}" />
                 <c:choose>
                     <c:when test="${currentSession == null || currentSession.getAttribute('accountBean') == null || !currentSession.getAttribute('accountBean').authenticated}">
@@ -56,11 +55,9 @@
                     </c:when>
                     <c:otherwise>
                         <a href="${pageContext.request.contextPath}/account/signoff">Sign Out</a>
-                        <img align="middle" src="${pageContext.request.contextPath}/images/separator.gif" />
                         <a href="${pageContext.request.contextPath}/account/edit">My Account</a>
                     </c:otherwise>
                 </c:choose>
-                <img align="middle" src="${pageContext.request.contextPath}/images/separator.gif" />
                 <a href="${pageContext.request.contextPath}/help.html">?</a>
             </div>
         </div>
@@ -76,13 +73,9 @@
 
         <div id="QuickLinks">
             <a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=FISH"><img src="${pageContext.request.contextPath}/images/sm_fish.gif" /></a>
-            <img src="${pageContext.request.contextPath}/images/separator.gif" />
             <a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=DOGS"><img src="${pageContext.request.contextPath}/images/sm_dogs.gif" /></a>
-            <img src="${pageContext.request.contextPath}/images/separator.gif" />
             <a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=REPTILES"><img src="${pageContext.request.contextPath}/images/sm_reptiles.gif" /></a>
-            <img src="${pageContext.request.contextPath}/images/separator.gif" />
             <a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=CATS"><img src="${pageContext.request.contextPath}/images/sm_cats.gif" /></a>
-            <img src="${pageContext.request.contextPath}/images/separator.gif" />
             <a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=BIRDS"><img src="${pageContext.request.contextPath}/images/sm_birds.gif" /></a>
         </div>
 
