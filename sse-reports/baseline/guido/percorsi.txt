@@ -1,0 +1,57 @@
+===== OSE
+  commitCentrality_PercentageHighCentralityAuthors = 0.0500 <= 0.09
+  commitCentrality_NumberHighCentralityAuthors = 1.0000 <= 7.50
+  PRCommitsCount_mean = 2.1856 <= 2.55
+  commitCentrality_CommunityAuthorItemCount_stdev = 971.7147 > 35.75
+  -> percorso: assente | predict(): assente
+===== BCE
+  commitCentrality_Centrality_count = 20.0000 > 0.20
+  NumberIssueComments = 32.0000 <= 3990.00
+  commitCentrality_CommunityAuthorCount_count = 3.0000 <= 4.27
+  commitCentrality_CommunityAuthorItemCount_stdev = 971.7147 > 33.15
+  PercentageSponsoredAuthors = 0.2000 > 0.15
+  ACCL = 289.7327 <= 838.10
+  -> percorso: assente | predict(): assente
+===== PDE
+  ReleaseCommitCount_stdev = 865.5386 > 192.79
+  commitCentrality_CommunityAuthorCount_mean = 6.6667 > 1.56
+  ACCL = 289.7327 <= 828.12
+  -> percorso: PRESENTE | predict(): PRESENTE
+===== SV
+  commitCentrality_Centrality_stdev = 0.1753 > 0.15
+  commitCentrality_TFC = 50.5853 > 49.60
+  TimezoneCount = 8.0000 <= 18.50
+  -> percorso: PRESENTE | predict(): PRESENTE
+===== OS
+  commitCentrality_CommunityAuthorCount_count = 3.0000 <= 3.01
+  TimezoneAuthorCount_stdev = 1.5526 <= 5.99
+  PRParticipantsCount_stdev = 0.5730 <= 0.79
+  commitCentrality_CommunityAuthorCount_mean = 6.6667 <= 10.32
+  -> percorso: assente | predict(): assente
+===== SD
+  commitCentrality_Betweenness_count = 20.0000 > 0.07
+  PRCommitsCount_mean = 2.1856 <= 22.85
+  commitCentrality_PercentageHighCentralityAuthors = 0.0500 <= 0.25
+  TimezoneAuthorCount_stdev = 1.5526 <= 12.82
+  -> percorso: PRESENTE | predict(): PRESENTE
+===== RS
+  commitCentrality_Density = 0.2421 <= 0.30
+  BusFactorNumber = 0.9896 > 0.99
+  PRParticipantsCount_stdev = 0.5730 <= 0.75
+  ReleaseCommitCount_mean = 327.1429 <= 1347.00
+  -> percorso: assente | predict(): assente
+===== TF
+  commitCentrality_CommunityAuthorCount_mean = 6.6667 > 5.57
+  commitCentrality_CommunityAuthorCount_count = 3.0000 <= 3.80
+  ACCL = 289.7327 > 271.79
+  PRCommentsCount_mean = 0.8404 <= 2.39
+  -> percorso: PRESENTE | predict(): PRESENTE
+===== UI
+  CommitCount = 2392.0000 > 1098.50
+  PRParticipantsCount_mean = 1.7683 <= 1.88
+  -> percorso: PRESENTE | predict(): PRESENTE
+===== TC
+  CommitCount = 2392.0000 > 1070.00
+  PRParticipantsCount_stdev = 0.5730 <= 0.69
+  NumberReleases = 7.0000 > 4.00
+  -> percorso: assente | predict(): assente
