@@ -8,8 +8,8 @@ parametri e lo stesso JDK della baseline e salvate qui, in sottocartelle con gli
 
 | # | Intervento | File | Strumento che lo misura |
 |---|------------|------|-------------------------|
-| 1 | Cache MyBatis `readOnly="true"` per Category, Product e Item: un hit restituisce l'oggetto in cache invece di deserializzarne una copia | `CategoryMapper.xml`, `ProductMapper.xml`, `ItemMapper.xml` | JMH `CacheHitBenchmark`, JMeter (pagine del catalogo), EnergiBridge |
-| 2 | `OrderService.getOrder`: tolta la query `getInventoryQuantity` per ogni riga d'ordine (la quantita' arriva gia' da `getItem`) | `OrderService.java` | JMeter `checkout_test_jpetstore.jmx` (Dettaglio ordine) |
+| 1 | Cache MyBatis `readOnly="true"` per Category, Product e Item: un hit restituisce l'oggetto in cache invece di deserializzarne una copia | `CategoryMapper.xml`, `ProductMapper.xml`, `ItemMapper.xml` | JMeter (pagine del catalogo nel load test), EnergiBridge |
+| 2 | `OrderService.getOrder`: tolta la query `getInventoryQuantity` per ogni riga d'ordine (la quantita' arriva gia' da `getItem`) | `OrderService.java` | nessuno strumento comune: i piani JMeter della baseline non arrivano al dettaglio ordine (query in meno, motivata dal codice) |
 | 3 | `Cart.getSubTotal` somma i totali gia' calcolati da `CartItem` (niente stream, niente moltiplicazione per riga) | `Cart.java` | JMH `CartBenchmark.subTotal`, `OrderBenchmark.initOrder` |
 | 4 | Creedengo GCI82 (`final` su parametri e variabili locali), GCI76 (liste costanti dei controller non piu' static), GCI67 (`++quantity`) | `src/main/java` | Creedengo/SonarQube |
 | 5 | Sonar S6813: constructor injection nei controller; `Optional` e lambda sostituiti da null check e cicli nei metodi chiamati a ogni richiesta | controller, `AccountService`, `CartItem`, `LineItem` | Creedengo/SonarQube |
@@ -30,8 +30,9 @@ il confronto before/after va fatto sul codice finale. Checklist:
   a script e `metadata.txt` (anche a quelli di `sse-reports/baseline`).
 - EnergiBridge: registrare e avviare il driver `rapl` da PowerShell amministratore (vedi `EnergieBridge/README.md`).
 - Creedengo: avviare Docker/SonarQube.
-- La baseline rimisurata con lo stesso protocollo va in `sse-reports/tech-sustainability/baseline-rerun/<strumento>/`;
-  le misure originali in `sse-reports/baseline` restano invariate.
+- Strumenti identici alla baseline: stessi piani JMeter (`jmeter/*.jmx`), stessi benchmark JMH (`src/jmh`),
+  stessi script EnergiBridge (`EnergieBridge/measure_energy.ps1` e `run_load.bat`), tutto su `localhost:8080`.
+  Le misure originali in `sse-reports/baseline` restano invariate.
 
 Nota su CartItem: una prima versione usava `BigDecimal.valueOf(quantity)`; con JMH risultava piu' lenta
 (`incrementQuantity` da ~6,6 a ~11 ns/op), quindi e' stato mantenuto `new BigDecimal(quantity)`. Su CartItem
@@ -47,30 +48,25 @@ Non sono numeri da report (macchina diversa, iterazioni ridotte): servono solo a
 | OrderBenchmark.initOrder (10 item) | 0,446 us/op | 0,321 us/op |
 | OrderBenchmark.initOrder (100 item) | 2,99 us/op | 2,86 us/op |
 | CartItemBenchmark.incrementQuantity | 6,7 ns/op | 6,4 ns/op |
-| CacheHitBenchmark, hit lista di 5 Item | readWrite 20,1 us/op | readOnly 0,002 us/op |
 
 Comando per le misure vere (Windows, stesso JDK 21 della baseline):
 ```
 .\jmh\run_jmh.ps1 CartBenchmark sse-reports\tech-sustainability\jmh -Rebuild
 .\jmh\run_jmh.ps1 CartItemBenchmark sse-reports\tech-sustainability\jmh
 .\jmh\run_jmh.ps1 OrderBenchmark sse-reports\tech-sustainability\jmh
-.\jmh\run_jmh.ps1 CacheHitBenchmark sse-reports\tech-sustainability\jmh
 ```
-`CacheHitBenchmark` contiene entrambe le configurazioni, quindi basta eseguirlo una volta.
 Dopo una compilazione con il profilo `jmh`, per lanciare i test normali serve `mvnw clean test`
 (altrimenti surefire trova le classi generate da JMH e fallisce).
 
-## JMeter: nuovo scenario di checkout
-`jmeter/checkout_test_jpetstore.jmx` ripete il percorso del load test e aggiunge l'acquisto completo: form ordine,
-dati di pagamento, conferma (con estrazione di `orderId`), dettaglio ordine e lista ordini, con un'asserzione per
-ogni pagina. Thread, ramp-up e durata si passano da riga di comando (default 30, 30 s, 120 s):
-```
-jmeter -n -t checkout_test_jpetstore.jmx -Jthreads=30 -Jrampup=30 -Jduration=120 -l results.jtl
-```
-Provato su Tomcat 9 con 5 thread per 30 s: 272 richieste, 0 errori. Va eseguito su baseline e su questo branch
-riavviando il backend prima di ogni corsa (ogni ordine viene scritto nel database HSQLDB in memoria).
+## JMeter
+Si usano gli stessi quattro piani della baseline (`load`, `stress`, `spike`, `soak`), senza modifiche, su `localhost:8080`.
+I piani non inviano `Accept-Encoding`, quindi la compressione gzip non entra nei tempi JMeter: il suo effetto si vede
+negli strumenti basati sul browser (GreenIT-Analysis, EcoIndex, Website Carbon).
 
 ## EnergiBridge
-Vedi `EnergieBridge/README.md`: warm-up non misurato, misura a vuoto prima di ogni corsa, 10 corse, log delle corse e
-`analyze_energy.py` per statistiche e confronto. Per un confronto corretto anche la baseline va rimisurata con lo
-stesso protocollo, nella stessa sessione.
+Stesso protocollo della baseline: `EnergieBridge/measure_energy.ps1` (5 corse, pausa di 180 s) con `run_load.bat`
+(load test JMeter), vedi `EnergieBridge/README.md`. Per i CSV si passa `-Versione tech-sustainability` e
+`-OutDir sse-reports\tech-sustainability\energiebridge`; i `.jtl` di `run_load.bat` finiscono comunque in
+`C:\dev\jmeter-results\load-test\baseline-run<N>` (percorso fisso nello script della baseline).
+`EnergieBridge/analyze_energy.py` calcola solo le statistiche dai CSV gia' raccolti, con lo stesso calcolo per
+baseline e branch: non cambia il modo di misurare.
