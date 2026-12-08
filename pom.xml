@@ -383,12 +383,6 @@
                     <todir>conf</todir>
                   </configfile>
                 </configfiles>
-                <files>
-                  <file>
-                    <file>${project.basedir}/src/test/tomcat/localhost-rsa.jks</file>
-                    <todir>conf</todir>
-                  </file>
-                </files>
               </configuration>
             </configuration>
           </plugin>
