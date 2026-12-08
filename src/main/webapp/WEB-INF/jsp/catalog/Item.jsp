@@ -30,7 +30,7 @@
             <td><b> ${item.itemId} </b></td>
         </tr>
         <tr>
-            <th class="ItemTitle">${item.attribute1} ${item.attribute2} ${item.attribute3} ${item.attribute4} ${item.attribute5} ${product.name}</th>
+            <td class="ItemTitle"><b>${item.attribute1} ${item.attribute2} ${item.attribute3} ${item.attribute4} ${item.attribute5} ${product.name}</b></td>
         </tr>
         <tr>
             <td>${product.name}</td>

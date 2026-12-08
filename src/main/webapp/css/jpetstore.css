@@ -326,9 +326,8 @@ th[scope="row"] {
 }
 
 /* Replace the deprecated <font> elements (Sonar Web:UnsupportedTagsInHtml5Check) */
-th.ItemTitle {
+td.ItemTitle {
   font-size: large;
-  background-color: transparent;
 }
 
 .OrderTitle {
