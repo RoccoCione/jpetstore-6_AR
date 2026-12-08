@@ -1,0 +1,23 @@
+# Configurazione CODEOWNERS — jpetstore-6_AR
+
+# Regola globale di fallback
+* @RoccoCione @AnielloG @SimonePetti
+
+# Livello applicativo Java (domain, mapper, service, web) - Goal G1, G2, G4
+/src/main/java/ @SimonePetti @AnielloG
+
+# Configurazione Maven e gestione licenze/dipendenze - Goal G5
+/pom.xml @RoccoCione @AnielloG
+
+# Interfaccia web JSP, CSS e risorse statiche - Goal G3
+/src/main/webapp/ @AnielloG @SimonePetti
+
+# Suite sperimentali (JMeter, JMH, EnergiBridge) e report - Goal G1-G6
+/jmeter/ @RoccoCione @AnielloG
+/src/jmh/ @SimonePetti @RoccoCione
+/EnergieBridge/ @AnielloG @SimonePetti
+/sse-reports/ @RoccoCione @AnielloG @SimonePetti
+
+# File di governance e configurazione GitHub - Goal G6
+/.github/ @RoccoCione @SimonePetti
+/CONTRIBUTING.md @RoccoCione @AnielloG @SimonePetti
