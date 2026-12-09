@@ -26,15 +26,9 @@
 <head>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/jpetstore.css" type="text/css" />
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/print.css" type="text/css" media="print" />
-    <meta name="generator" content="HTML Tidy for Linux/x86 (vers 1st November 2002), see www.w3.org" />
     <title>JPetStore Demo</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta http-equiv="Cache-Control" content="max-age=0" />
-    <meta http-equiv="Cache-Control" content="no-cache" />
-    <meta http-equiv="expires" content="0" />
-    <meta http-equiv="Expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-    <meta http-equiv="Pragma" content="no-cache" />
 </head>
 
 <body>
