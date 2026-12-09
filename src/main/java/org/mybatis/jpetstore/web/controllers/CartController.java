@@ -173,7 +173,7 @@ public class CartController {
         } else {
           cart.setQuantityByItemId(itemId, quantity);
         }
-      } catch (NumberFormatException e) {
+      } catch (final NumberFormatException e) {
         // ignore invalid numeric input on purpose
       }
     }
