@@ -16,14 +16,15 @@ Versione testata:    baseline
 Workload:            load_test_jpetstore.jmx, avviato tramite run_load.bat
 Backend:             JPetStore su Tomcat, in locale
 Condizioni:          computer collegato alla rete elettrica, circa 3 minuti di riposo senza carico tra una corsa e l'altra
+Nota:                baseline rimisurata il 2026-12-09 (codice del branch baseline, commit fe0689a) nella stessa sessione e nelle stesse condizioni di sse-improvements; le misure del 2026-11-27 avevano un consumo a riposo del portatile diverso (4-6 W contro 10-13 W) e restano nella storia git
 
 Runs (ora locale, CET):
 -------------------------
-run1 -> start: 2026-11-27 17:11:36, end: 2026-11-27 17:13:39, durata: 123.2 s, file: baseline-run1.csv
-run2 -> start: 2026-11-27 17:31:26, end: 2026-11-27 17:33:29, durata: 123.0 s, file: baseline-run2.csv
-run3 -> start: 2026-11-27 17:36:40, end: 2026-11-27 17:38:42, durata: 122.8 s, file: baseline-run3.csv
-run4 -> start: 2026-11-27 17:41:03, end: 2026-11-27 17:43:06, durata: 122.8 s, file: baseline-run4.csv
-run5 -> start: 2026-11-27 17:45:17, end: 2026-11-27 17:47:20, durata: 122.8 s, file: baseline-run5.csv
+run1 -> start: 2026-12-09 16:51:47, end: 2026-12-09 16:53:54, durata: 127.8 s, file: baseline-run1.csv
+run2 -> start: 2026-12-09 16:56:55, end: 2026-12-09 16:59:03, durata: 127.8 s, file: baseline-run2.csv
+run3 -> start: 2026-12-09 17:02:04, end: 2026-12-09 17:04:11, durata: 127.8 s, file: baseline-run3.csv
+run4 -> start: 2026-12-09 17:07:12, end: 2026-12-09 17:09:20, durata: 127.8 s, file: baseline-run4.csv
+run5 -> start: 2026-12-09 17:12:20, end: 2026-12-09 17:14:28, durata: 127.8 s, file: baseline-run5.csv
 
 JMeter Test Metadata (carico applicato durante la misura)
 -------------------------
