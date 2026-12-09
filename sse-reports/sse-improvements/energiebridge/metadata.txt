@@ -1,0 +1,47 @@
+System Metadata
+-------------------------
+CPU Model:      Intel Core i5 11400H @ 2.70GHz
+CPU Cores:      12 logici (fisici: 6 )
+Total Memory:   15,6 GiB (16,8 GB)
+OS:             Windows 11 Home 
+Java (backend): [21.0.13.1: JDK usato per Tomcat]
+JMeter:         5.6.3
+
+EnergiBridge Test Metadata
+-------------------------
+Tool:                EnergiBridge v0.0.7-x86_64
+Comando:             energibridge.exe --summary -o <cartella_csv>\sse-improvements-run<N>.csv -- run_load.bat <N>   
+Campionamento:       un campione ogni 200 ms
+Versione testata:    sse-improvements
+Workload:            load_test_jpetstore.jmx, avviato tramite run_load.bat
+Backend:             JPetStore su Tomcat, in locale
+Condizioni:          computer collegato alla rete elettrica, circa 3 minuti di riposo senza carico tra una corsa e l'altra
+Nota:                misurata il 2026-12-09 subito prima della baseline rimisurata, stessa sessione e stesse condizioni; backend: mvnw cargo:run -P tomcat9 sul branch sse-improvements
+
+Runs (ora locale, CET):
+-------------------------
+run1 -> start: 2026-12-09 16:15:07, end: 2026-12-09 16:17:10, durata: 123.2 s, file: sse-improvements-run1.csv
+run2 -> start: 2026-12-09 16:20:11, end: 2026-12-09 16:22:19, durata: 128.1 s, file: sse-improvements-run2.csv
+run3 -> start: 2026-12-09 16:25:20, end: 2026-12-09 16:27:27, durata: 127.8 s, file: sse-improvements-run3.csv
+run4 -> start: 2026-12-09 16:30:28, end: 2026-12-09 16:32:31, durata: 122.8 s, file: sse-improvements-run4.csv
+run5 -> start: 2026-12-09 16:35:32, end: 2026-12-09 16:37:34, durata: 122.8 s, file: sse-improvements-run5.csv
+
+JMeter Test Metadata (carico applicato durante la misura)
+-------------------------
+JMX file:    load_test_jpetstore.jmx
+
+Thread Groups:
+-------------------------
+TG1 -> threads: 150, ramp-up: 30, duration: 120, delay: 0
+Think time: casuale tra 300 e 700 ms
+
+Endpoints used:
+-------------------------
+/jpetstore/
+/jpetstore/account/signon
+/jpetstore/cart
+/jpetstore/cart/addItem
+/jpetstore/catalog/searchProducts
+/jpetstore/catalog/viewCategory
+/jpetstore/catalog/viewItem
+/jpetstore/catalog/viewProduct

@@ -1,0 +1,9 @@
+metrica,versione,n_corse,mean,std,min,max
+durata_s,sse-improvements,5,124.954,2.737,122.81,128.06
+energia_package_J,sse-improvements,5,1756.29,248.683,1557.28,2148.68
+energia_core_PP0_J,sse-improvements,5,1577.978,230.683,1398.05,1945.96
+potenza_media_W,sse-improvements,5,14.065,2.063,12.182,17.434
+uso_cpu_medio_pct,sse-improvements,5,7.366,1.924,5.89,10.65
+energia_package_regime_J,sse-improvements,5,1083.066,92.337,993.05,1207.84
+potenza_regime_W,sse-improvements,5,13.581,1.157,12.453,15.142
+uso_cpu_regime_pct,sse-improvements,5,6.684,1.008,5.74,8.22
