@@ -24,6 +24,9 @@
 
     <table>
         <tr>
+            <th scope="col" class="VisuallyHidden">Item details</th>
+        </tr>
+        <tr>
             <td>${product.description}</td>
         </tr>
         <tr>
