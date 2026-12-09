@@ -31,7 +31,10 @@ il confronto before/after va fatto sul codice finale. Checklist:
 - EnergiBridge: registrare e avviare il driver `rapl` da PowerShell amministratore (vedi `EnergieBridge/README.md`).
 - Creedengo: avviare Docker/SonarQube.
 - Strumenti identici alla baseline: stessi piani JMeter (`jmeter/*.jmx`), stessi benchmark JMH (`src/jmh`),
-  stessi script EnergiBridge (`EnergieBridge/measure_energy.ps1` e `run_load.bat`), tutto su `localhost:8080`.
+  stessi script EnergiBridge (`EnergieBridge/measure_energy.ps1` e `run_load.bat`). JMeter ed EnergiBridge restano
+  su `http://localhost:8080` (i `.jmx` della baseline puntano li'); per gli strumenti dal browser si puo' usare
+  anche `https://localhost:8443/jpetstore` (HTTP/2, certificato autofirmato da accettare nel browser; con il tunnel
+  Cloudflare verso 8443 serve `--no-tls-verify`).
   Le misure originali in `sse-reports/baseline` restano invariate.
 
 Nota su CartItem: una prima versione usava `BigDecimal.valueOf(quantity)`; con JMH risultava piu' lenta
