@@ -15,6 +15,7 @@
        limitations under the License.
 
 --%>
+<%@ page session="false" %>
 <%@ include file="../common/IncludeTop.jsp"%>
 
 <div id="Catalog">
