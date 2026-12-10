@@ -1,0 +1,6 @@
+versione,run,campioni,durata_s,energia_package_J,energia_core_PP0_J,potenza_media_W,uso_cpu_medio_pct,regime_da_s,regime_a_s,durata_regime_s,energia_package_regime_J,potenza_regime_W,uso_cpu_regime_pct
+sse-improvements,sse-improvements-run1,617,123.24,2148.68,1945.96,17.434,10.65,40.0,120.0,79.77,1207.84,15.142,8.22
+sse-improvements,sse-improvements-run2,641,128.06,1851.34,1656.16,14.457,7.34,40.0,120.0,79.74,1141.65,14.317,6.97
+sse-improvements,sse-improvements-run3,640,127.83,1557.28,1398.05,12.182,5.89,40.0,120.0,79.74,993.05,12.453,5.83
+sse-improvements,sse-improvements-run4,615,122.83,1572.28,1402.91,12.8,6.12,40.0,120.0,79.75,1000.03,12.539,5.74
+sse-improvements,sse-improvements-run5,615,122.81,1651.87,1486.81,13.45,6.83,40.0,120.0,79.73,1072.76,13.454,6.66
