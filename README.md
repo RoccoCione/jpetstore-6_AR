@@ -135,6 +135,8 @@ Per le altre modalità di avvio (Docker, altri application server, test di integ
 
 ## 📄 Report tecnico
 
+Il report tecnico completo del progetto, con metodologia, risultati di tutti gli strumenti e riflessioni sui trade-off, è disponibile nel repository: **[ReportSSE.pdf](ReportSSE.pdf)**.
+
 ---
 
 ## 👥 Crediti
